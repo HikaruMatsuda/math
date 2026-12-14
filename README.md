@@ -1,37 +1,51 @@
-# Modular forms, Hecke operators, and partition parity
+# Mathematics Research Archive
 
-English research drafts and reproducibility material. The notes were prepared with AI assistance. They have not been refereed; they do not assert priority or a proof of Maeda's conjecture in all weights.
+Working papers and research notes in number theory, with TeX sources, Lean certificates, and computational data.
 
-## Manuscripts
+[Modular forms](#modular-forms-and-hecke-operators) · [Partition congruences](#partitions-and-q-series) · [Quadratic forms](#quadratic-forms) · [Verification](#verification-and-reproducibility)
 
-| Draft | Scope |
-| --- | --- |
-| [Maeda: finite certificates and index transfer](maeda/maeda-research-v2.pdf) | Level one, even weights 14,002–14,050; finite certificates with an index transfer through 10^15, and partial general results. |
-| [Partition parity](partition-parity/partition-parity.pdf) | The Keith–Zanello parity questions for 9- and 19-regular partitions and prime-modulus eta-power progressions. |
-| [Elementary eta-power congruences](eta-powers/eta-powers.pdf) | Keith–Zanello A, the literal prime-2 obstruction to B, and an elementary Ramanujan congruence exercise. The stronger prime-73 refutation has prior published online materials and is excluded as a new claim. |
-| [Primitive representations by x² + 216y²](primitive-representations/primitive-representations.pdf) | An alternative argument for Ballantine–Merca–Radu's formula, with the prior online attempt acknowledged. |
+## Modular forms and Hecke operators
 
-Each project has its own folder, with TeX sources adjacent to the PDFs. The top-level `Lean/` directory contains cross-project certificates. No license or public authorship statement is supplied with these drafts.
+### Maeda's conjecture in level one: Finite certificates and transfer between Hecke indices
 
-## Run the Lean certificates
+*Working paper · second draft, English edition · 14 December 2026*
 
-With [elan](https://github.com/leanprover/elan) installed, run from this directory:
+[PDF](maeda/maeda-research-v2.pdf) · [TeX](maeda/maeda-research-v2.tex) · [Companion files](maeda/README.md) · [Earlier Japanese draft](maeda/archive/maeda-v2-japanese.pdf)
 
-```sh
-bash check-lean.sh
-```
+Finite-field certificates for the Hecke operator $T_2$ at 25 even weights from 14,002 to 14,050, with a transfer argument for $2\le n\le10^{15}$ at those weights. The general conjecture remains open.
 
-The toolchain is pinned to Lean 4.21.0. The script checks each source as a standalone file. Set `LEAN=/path/to/lean` to use an already downloaded binary. See [verification scope](verification/README.md); a finite or conditional certificate is not a formalization of the full argument in the corresponding manuscript.
+## Partitions and q-series
 
-## Replay the large-weight Maeda computation
+### Parity patterns for regular partitions and powers of Euler's product
 
-```sh
-cd maeda
-python3 -m pip install -r requirements.txt
-python3 verify_large.py 14002
-python3 verify_large.py
-```
+*Working paper · 14 December 2026*
 
-The second command replays all 25 finite-field certificates using the independent coefficient/matrix implementation. Logs and certificate inputs are included; the factor degrees are not assumed to be kernel-derived from the Hecke matrices.
+[PDF](partition-parity/partition-parity.pdf) · [TeX](partition-parity/partition-parity.tex) · [Companion files](partition-parity/README.md)
 
-[Archive](maeda/archive/) retains the earlier Japanese Maeda v2 draft and its exact source packet, including auxiliary results not restated in the English paper. `verification/replay_parity.py` reproduces finite checks for the odd-indexed (b_9) formula, the prime-2 witness table, and the Ramanujan congruence exercise.
+An exact parity test at odd indices for 9-regular partitions, a positive-density result for 19-regular partitions, and an argument on odd coefficients in arithmetic progressions of powers of Euler's product.
+
+### Elementary notes on eta-power parity and the Ramanujan congruence
+
+*Research note · 14 December 2026*
+
+[PDF](eta-powers/eta-powers.pdf) · [TeX](eta-powers/eta-powers.tex) · [Companion files](eta-powers/README.md)
+
+Even progressions for powers of Euler's product, the literal prime-2 obstruction to Keith–Zanello's Conjecture B, and a Ramanujan congruence exercise. The prior prime-73 result is credited separately in the note.
+
+## Quadratic forms
+
+### Counting primitive representations by $x^2+216y^2$
+
+*Research note*
+
+[PDF](primitive-representations/primitive-representations.pdf) · [TeX](primitive-representations/primitive-representations.tex) · [Companion files](primitive-representations/README.md)
+
+A lattice argument for the Ballantine–Merca–Radu formula. The note discusses prior work.
+
+## Verification and reproducibility
+
+- **Lean 4.21.0:** Run `bash check-lean.sh` from the repository root with [Elan](https://github.com/leanprover/elan) installed. Set `LEAN=/path/to/lean` to use an existing binary. See the [verification notes](verification/README.md) for the exact statements checked. The certificates do not formalize the manuscripts in full.
+- **Maeda computations:** The [companion files](maeda/README.md) describe how to replay the 25 finite-field certificates and include the inputs and logs.
+- **Parity computations:** [Replay script](verification/replay_parity.py) for selected finite checks. [SHA-256 manifest](MANIFEST.sha256) for the repository files.
+
+These drafts were prepared with AI assistance and have not been refereed. They make no claim of priority. No authorship or license statement is supplied with the drafts. The [original deposit](https://github.com/HikaruMatsuda/math/tree/b178dfbfdb4ecfdb6211fc02d061799e0c97f7c4) provides a fixed snapshot for reference.
