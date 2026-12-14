@@ -14,6 +14,14 @@ Working papers and research notes in number theory, with TeX sources, Lean certi
 
 Finite-field certificates for the Hecke operator $T_2$ at 25 even weights from 14,002 to 14,050, with a transfer argument for $2\le n\le10^{15}$ at those weights. The general conjecture remains open.
 
+### Zeros of Hecke-type Eisenstein series
+
+*Lean formalization*
+
+[Lean source](hecke-zeros/Hecke.lean) · [Notes in Japanese](hecke-zeros/README.md) · [Verification transcript](hecke-zeros/verification.txt)
+
+A formalization of zero clustering for Eisenstein series indexed by residue classes. At odd levels, finite accumulation points outside the proposed locus exist exactly at levels $N\ge 7$. The project also formalizes a spherical limit theorem and includes its own pinned Lean 4.24.0 and Mathlib dependencies.
+
 ## Partitions and q-series
 
 ### Parity patterns for regular partitions and powers of Euler's product
@@ -44,7 +52,8 @@ A lattice argument for the Ballantine–Merca–Radu formula. The note discusses
 
 ## Verification and reproducibility
 
-- **Lean 4.21.0:** Run `bash check-lean.sh` from the repository root with [Elan](https://github.com/leanprover/elan) installed. Set `LEAN=/path/to/lean` to use an existing binary. See the [verification notes](verification/README.md) for the exact statements checked. The certificates do not formalize the manuscripts in full.
+- **Shared certificates (Lean 4.21.0):** Run `bash check-lean.sh` from the repository root with [Elan](https://github.com/leanprover/elan) installed. Set `LEAN=/path/to/lean` to use an existing binary. See the [verification notes](verification/README.md) for the exact statements checked. The certificates do not formalize the manuscripts in full.
+- **Hecke zeros (Lean 4.24.0):** This is a standalone Mathlib project. See its [build and audit instructions](hecke-zeros/README.md#検証方法).
 - **Maeda computations:** The [companion files](maeda/README.md) describe how to replay the 25 finite-field certificates and include the inputs and logs.
 - **Parity computations:** [Replay script](verification/replay_parity.py) for selected finite checks. [SHA-256 manifest](MANIFEST.sha256) for the repository files.
 
