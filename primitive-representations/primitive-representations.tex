@@ -1,27 +1,58 @@
 \documentclass[11pt,a4paper]{article}
-\usepackage[margin=25mm]{geometry}
-\usepackage{amsmath,amssymb,amsthm,xcolor,hyperref}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,xcolor,hyperref}
 \definecolor{ink}{HTML}{164D63}
 \hypersetup{colorlinks=true,urlcolor=ink,citecolor=ink,pdftitle={Counting primitive representations by x squared plus 216 y squared}}
 \newcommand{\Z}{\mathbb Z}
 \newcommand{\PP}{\mathcal P}
-\newtheorem*{thm}{Theorem}
-\newtheorem*{lem}{Lemma}
-\setlength{\parindent}{1em}
-\usepackage{fontspec}
+% Shared archive typography. Kept inline so this TeX file builds on its own.
 \IfFontExistsTF{Liberation Serif}{\setmainfont{Liberation Serif}}{}
 \IfFontExistsTF{Liberation Mono}{\setmonofont[Scale=0.9]{Liberation Mono}}{}
 \definecolor{archiveink}{HTML}{174F6E}
 \hypersetup{colorlinks=true,linkcolor=archiveink,citecolor=archiveink,urlcolor=archiveink}
 \setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{0pt}
+\raggedbottom
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+  {2.7ex plus .6ex minus .2ex}{1.15ex plus .2ex}%
+  {\normalfont\large\bfseries\color{archiveink}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}%
+  {2.1ex plus .5ex minus .2ex}{.8ex plus .2ex}%
+  {\normalfont\normalsize\bfseries}}
+\makeatother
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{9pt plus 3pt minus 3pt}%
+  \setlength{\belowdisplayskip}{9pt plus 3pt minus 3pt}%
+  \setlength{\abovedisplayshortskip}{4pt plus 3pt}%
+  \setlength{\belowdisplayshortskip}{7pt plus 3pt minus 2pt}}
+\newtheoremstyle{archive}
+  {7pt plus 2pt minus 2pt}{7pt plus 2pt minus 2pt}
+  {\itshape}{}{\color{archiveink}\bfseries}{.}{.55em}{}
+\theoremstyle{archive}
+\newcommand{\ArchiveTitle}[3]{%
+  \begin{center}
+    {\small\sffamily\color{archiveink}MATHEMATICS RESEARCH NOTES\par}
+    \vspace{.85em}
+    \begin{minipage}{.94\linewidth}
+      \centering
+      {\LARGE\bfseries #1\par}
+      \if\relax\detokenize{#2}\relax\else
+        \vspace{.4em}{\large #2\par}
+      \fi
+    \end{minipage}
+    \par\vspace{.7em}
+    {\small #3\par}
+    \vspace{.8em}
+    {\color{archiveink}\rule{3em}{.55pt}\par}
+  \end{center}}
+% End shared archive typography.
+
+\newtheorem*{thm}{Theorem}
+\newtheorem*{lem}{Lemma}
 \begin{document}
-\begin{center}
-{\small\sffamily\color{archiveink} MATHEMATICS RESEARCH NOTES}\par
-\vspace{0.65em}
-{\LARGE\bfseries Counting Primitive Representations by \(\boldsymbol{x^2+216y^2}\)\par}
-\vspace{0.35em}{\large A lattice argument for the Ballantine--Merca--Radu formula\par}
-\vspace{0.65em}{\small 14 December 2026\par}
-\end{center}
+\ArchiveTitle{Counting Primitive Representations by \(\boldsymbol{x^2+216y^2}\)}{A lattice argument for the Ballantine--Merca--Radu formula}{14 December 2026}
 
 \begin{abstract}
 A lattice argument counts primitive representations by $x^2+216y^2$. The argument converts the final divisibility condition to a sum of signs modulo three and recovers the Ballantine--Merca--Radu formula.

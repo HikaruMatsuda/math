@@ -1,7 +1,51 @@
 \documentclass[11pt,a4paper]{article}
-\usepackage[margin=25mm]{geometry}
-\usepackage{amsmath,amssymb,xcolor,hyperref}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,xcolor,hyperref}
 \hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue}
+% Shared archive typography. Kept inline so this TeX file builds on its own.
+\IfFontExistsTF{Liberation Serif}{\setmainfont{Liberation Serif}}{}
+\IfFontExistsTF{Liberation Mono}{\setmonofont[Scale=0.9]{Liberation Mono}}{}
+\definecolor{archiveink}{HTML}{174F6E}
+\hypersetup{colorlinks=true,linkcolor=archiveink,citecolor=archiveink,urlcolor=archiveink}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{0pt}
+\raggedbottom
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+  {2.7ex plus .6ex minus .2ex}{1.15ex plus .2ex}%
+  {\normalfont\large\bfseries\color{archiveink}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}%
+  {2.1ex plus .5ex minus .2ex}{.8ex plus .2ex}%
+  {\normalfont\normalsize\bfseries}}
+\makeatother
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{9pt plus 3pt minus 3pt}%
+  \setlength{\belowdisplayskip}{9pt plus 3pt minus 3pt}%
+  \setlength{\abovedisplayshortskip}{4pt plus 3pt}%
+  \setlength{\belowdisplayshortskip}{7pt plus 3pt minus 2pt}}
+\newtheoremstyle{archive}
+  {7pt plus 2pt minus 2pt}{7pt plus 2pt minus 2pt}
+  {\itshape}{}{\color{archiveink}\bfseries}{.}{.55em}{}
+\theoremstyle{archive}
+\newcommand{\ArchiveTitle}[3]{%
+  \begin{center}
+    {\small\sffamily\color{archiveink}MATHEMATICS RESEARCH NOTES\par}
+    \vspace{.85em}
+    \begin{minipage}{.94\linewidth}
+      \centering
+      {\LARGE\bfseries #1\par}
+      \if\relax\detokenize{#2}\relax\else
+        \vspace{.4em}{\large #2\par}
+      \fi
+    \end{minipage}
+    \par\vspace{.7em}
+    {\small #3\par}
+    \vspace{.8em}
+    {\color{archiveink}\rule{3em}{.55pt}\par}
+  \end{center}}
+% End shared archive typography.
+
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \newcommand{\pf}{\par\noindent\textit{Proof.}\ }
@@ -12,20 +56,8 @@
 \newcommand{\ord}{\operatorname{ord}}
 \newcommand{\Gal}{\operatorname{Gal}}
 \newcommand{\Fr}{\operatorname{Frob}}
-\setlength{\emergencystretch}{2em}
-\usepackage{fontspec}
-\IfFontExistsTF{Liberation Serif}{\setmainfont{Liberation Serif}}{}
-\IfFontExistsTF{Liberation Mono}{\setmonofont[Scale=0.9]{Liberation Mono}}{}
-\definecolor{archiveink}{HTML}{174F6E}
-\hypersetup{colorlinks=true,linkcolor=archiveink,citecolor=archiveink,urlcolor=archiveink}
-\setlength{\emergencystretch}{2em}
 \begin{document}
-\begin{center}
-{\small\sffamily\color{archiveink} MATHEMATICS RESEARCH NOTES}\par
-\vspace{0.65em}
-{\LARGE\bfseries Parity Patterns for Regular Partitions and Powers of Euler's Product\par}
-\vspace{0.65em}{\small 14 December 2026\par}
-\end{center}
+\ArchiveTitle{Parity Patterns for Regular Partitions and Powers of Euler's Product}{}{14 December 2026}
 
 
 \begin{abstract}

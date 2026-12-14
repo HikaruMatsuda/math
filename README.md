@@ -52,6 +52,8 @@ A lattice argument for the Ballantine–Merca–Radu formula. The note discusses
 
 ## Verification and reproducibility
 
+Each manuscript's TeX source is self-contained. Build it with XeLaTeX twice to resolve references.
+
 - **Shared certificates (Lean 4.21.0):** Run `bash check-lean.sh` from the repository root with [Elan](https://github.com/leanprover/elan) installed. Set `LEAN=/path/to/lean` to use an existing binary. See the [verification notes](verification/README.md) for the exact statements checked. The certificates do not formalize the manuscripts in full.
 - **Hecke zeros (Lean 4.24.0):** This is a standalone Mathlib project. See its [build and audit instructions](hecke-zeros/README.md#verification).
 - **Maeda computations:** The [companion files](maeda/README.md) describe how to replay the 25 finite-field certificates and include the inputs and logs.
