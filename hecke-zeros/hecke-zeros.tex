@@ -1,0 +1,224 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\usepackage{fontspec}
+\IfFontExistsTF{Liberation Serif}{\setmainfont{Liberation Serif}}{}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\F}{\mathcal F}
+\newcommand{\lean}[1]{\texttt{#1}}
+\title{Zeros of Hecke-Type Eisenstein Series\\[3pt]
+\large Shortest denominators, the odd-level threshold, and a Lean formalization}
+\author{Research draft for review}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We describe the limiting zero sets of Hecke-type Eisenstein series indexed
+by residue classes. In the closed modular fundamental region, a point
+belongs to the finite limiting locus precisely when, in some single
+residue class, two lattice vectors distinct up to sign give the same
+shortest denominator. The odd-level locus suggested by Carrillo Santana,
+Cornelissen, and Ringeling contains all finite limiting points at levels
+\(1,3,5\), but misses an explicit arc at every odd level \(N\ge 7\).
+At all levels \(N\ge 2\), the full sequence has no Euclidean Hausdorff
+limit and converges in chordal distance after adjoining infinity to the
+finite locus. We summarize the proofs and identify the corresponding
+Lean theorems.
+\end{abstract}
+
+\section{Series and limiting sets}
+
+Let \(N\ge1\), and let \(P_{N,A,B}\) be the set of nonzero integer pairs
+\((m,n)\) congruent to \((A,B)\) modulo \(N\). For \(z\in\HH\) and even
+\(k\ge4\), put
+\[
+   G_{k,N}^{A,B}(z)=\sum_{(m,n)\in P_{N,A,B}}(mz+n)^{-k}.
+\]
+This is the residue-class series of \cite[(2.1)]{CCR}. The candidate
+locations discussed in \cite[\S9(vi)]{CCR} motivate the odd-level
+calculation below. We use the closed-sided fundamental region
+\[
+   \F=\{z\in\HH: |\Re z|\le \tfrac12,\ |z|\ge1\}.
+\]
+For a fixed level, \(Z_k(N)\) is the union in \(\F\) of the zero sets
+over all residue classes. These are sets of points, with no multiplicity
+or weighting. In Lean, \lean{Hecke.IsZero} uses \lean{HasSum} with sum
+zero. Thus the zero predicate requires convergence;
+\lean{Hecke.G\_regular} identifies it with vanishing of the series on
+\(\HH\) at the weights considered here.
+
+Write \(\ell_v(z)=mz+n\) for \(v=(m,n)\).
+A \emph{tie} at \(p\) in one residue class means that two vectors
+\(u,v\) in that class, with \(u\ne v\) and \(u\ne -v\), both minimize
+\(|\ell_w(p)|\) over the class. In particular, a minimum in one class
+is never compared with a minimum in another class. Let \(L_N\subseteq\F\)
+consist of points where at least one class has a tie.
+
+\begin{theorem}[Finite locus]\label{thm:finite}
+For \(p\in\F\), the following are equivalent:
+\begin{enumerate}
+\item \(p\in L_N\).
+\item Every neighborhood of \(p\) meets \(Z_k(N)\) for all sufficiently
+large even \(k\).
+\item Some sequence of points in \(Z_k(N)\), along even weights tending
+to infinity, converges to \(p\).
+\end{enumerate}
+Moreover, on every compact \(K\subset\F\), the approximation is uniform
+in both directions: points of \(L_N\cap K\) approach the full set
+\(Z_k(N)\) in distance, and points of \(Z_k(N)\cap K\) approach the full
+set \(L_N\).
+\end{theorem}
+
+\begin{proof}[Outline of the formal proof]
+The linear map \((m,n)\mapsto mz+n\) is a real-linear isomorphism for
+\(z\in\HH\). On compact neighborhoods inside \(\HH\), the denominator
+norm therefore bounds a constant multiple of the lattice norm,
+uniformly. This gives local convergence and allows the tail to be
+estimated uniformly after normalizing by a leading term. If a single
+vector up to sign is shortest, it dominates in a neighborhood for all
+sufficiently large even weights. A pair of opposite vectors, when both
+occur, contributes twice the same term at even weights.
+
+If exactly two non-opposite representatives are shortest, their ratio
+\(\ell_u/\ell_v\) is a local coordinate. Indeed, proportional integer
+vectors of equal denominator norm would be equal up to sign.
+In this coordinate the two leading terms, after normalization, have the
+form \(1+w^k\). A root of \(w^k=-1\) can be chosen at distance
+\(O(k^{-1})\) from the coordinate of \(p\). The remaining terms are
+exponentially small in a neighborhood of the tie, by the strict gap
+to the other denominators and the summable tail estimate. The Lean
+proof uses the maximum modulus principle on a reciprocal to force a
+zero in a small disk about the model root. At a multiple tie, the
+formalized geometric lemma \lean{Hecke.nearbyPair} gives nearby points
+with just two shortest representatives. This yields local
+approximation there without asserting a general \(O(k^{-1})\) bound.
+
+For the union over classes, the transformations \(z\mapsto z+1\) and
+\(z\mapsto-1/z\) preserve vanishing after relabeling residues. This
+permits folding nearby zeros into \(\F\), including at the corners.
+Conversely, a point with no tie in any class has a whole neighborhood
+free of zeros at sufficiently large even weights, since there are only
+finitely many classes. This proves the equivalence. Applying the local
+statements on compact sets gives the stated two-sided uniform
+approximation. The formal results are \lean{Hecke.classCriterion},
+\lean{Hecke.closedCriterion}, \lean{Hecke.limit\_iff}, and
+\lean{Hecke.finiteLimit}.
+\end{proof}
+
+\section{The odd-level threshold}
+
+For odd \(N\), write
+\[
+   C_N=\left\{p\in\F: |p|=1\ \text{or}\
+   |\Re p|=\frac{1}{2j}\text{ for some }1\le j\le (N-1)/2\right\}.
+\]
+Thus \(C_N\) is the candidate finite locus used in the formalization.
+
+\begin{theorem}[Sharp threshold]\label{thm:odd}
+If \(N\) is odd, then \(L_N\setminus C_N\ne\varnothing\) if and only if
+\(N\ge7\). For every odd \(N\ge7\), set \(a=(N-1)/2\).
+If \(p\in\HH\) satisfies
+\[
+     |p|^2=4\Re p,\qquad \tfrac14<\Re p<\tfrac12,
+\]
+then for every sufficiently large even \(k\) the series
+\(G_{k,N}^{a,2}\) has a zero in the interior of \(\F\) at distance at
+most \(C/k\) from \(p\), for some \(C>0\) depending on \(N,p\).
+\end{theorem}
+
+\begin{proof}
+For the exceptional arc, consider the vectors \((a,2)\) and
+\((-a-1,2)\) in the same residue class modulo \(2a+1\). Their squared
+length difference is
+\[
+   |ap+2|^2-|-(a+1)p+2|^2
+       =(2a+1)(4\Re p-|p|^2).
+\]
+On the indicated arc the two lengths are equal, and
+\lean{Hecke.arcGap} proves that each other denominator in the class
+is strictly longer. That comparison uses the possible rows for \(m\)
+in the congruence class: the two rows above and the rows whose
+\(|m|\) is larger. The two-shortest argument then gives the bound,
+as formalized in \lean{Hecke.oddArc}. The arc has \(|p|>1\), and its
+real parts lie strictly between \(1/4\) and \(1/2\), where no listed line
+occurs. A common witness at all odd \(N\ge7\) is
+\(p=(2+6i)/5\). At \(N=7\) its label is \((3,2)\), the case
+\lean{Hecke.levelSeven}.
+
+For \(N=1\), the shortest-denominator locus in \(\F\) is precisely the
+unit arc (\lean{Hecke.oneLocus}). For \(N=3,5\) the finite
+shortest-vector comparisons in \lean{Hecke.small} put all ties on
+\(|p|=1\) or \(|\Re p|=1/2\), with the additional possibility
+\(|\Re p|=1/4\) at \(N=5\). These comparisons reduce the nonzero labels
+to at most four denominator candidates and treat the zero label
+separately. All those possibilities belong to \(C_N\). The Lean
+statement combining both directions is \lean{Hecke.counterexample\_iff}.
+\end{proof}
+
+\section{Euclidean and chordal convergence}
+
+\begin{theorem}[Global limits]
+At level \(1\), \(Z_k(1)\) converges in Euclidean Hausdorff distance
+to \(\{p\in\F:|p|=1\}\). At every level \(N\ge2\), \(Z_k(N)\)
+has no Euclidean Hausdorff limit. In chordal Hausdorff distance on
+the Riemann sphere,
+\[
+       Z_k(N) \longrightarrow L_N\cup\{\infty\}
+       \qquad(N\ge2),
+\]
+as the even weights tend to infinity.
+\end{theorem}
+
+\begin{proof}[Outline of the formal proof]
+At level \(1\), the formal proof confines the zeros to a fixed compact
+portion of \(\F\) for all sufficiently large weights and uses
+Theorem~\ref{thm:finite}. At higher levels,
+\lean{Hecke.boundedHeight} bounds the heights of zeros for each
+sufficiently large even weight separately. Nevertheless,
+\lean{Hecke.escapeAll} shows that every fixed height is exceeded at
+all sufficiently large even weights. If the sets converged in
+Euclidean Hausdorff distance, any two sufficiently late sets would
+be close to one another. Fixing one such set and using escape above
+its height bound contradicts this. In chordal distance the high
+part of \(\F\) lies close to infinity. The compact-region comparison
+from Theorem~\ref{thm:finite}, the unbounded tie locus, and escape
+give the two-sided chordal approximation, including approximation of
+infinity by actual zeros. The formal results are
+\lean{Hecke.levelOneLimit}, \lean{Hecke.noEuclideanLimit}, and
+\lean{Hecke.sphericalLimit}.
+\end{proof}
+
+\section{Formalization and scope}
+
+The \href{https://github.com/HikaruMatsuda/math/tree/main/hecke-zeros}
+{companion project} pins Lean and Mathlib to version \(4.24.0\).
+With Elan and Git installed, run the following in the project directory:
+\begin{verbatim}
+lake exe cache get
+lake build Hecke
+lake env lean Audit.lean
+\end{verbatim}
+The cache step is optional. The supplied verification transcript
+reports a successful build and lists the axiom dependencies of
+seventeen principal declarations: \lean{propext},
+\lean{Classical.choice}, and \lean{Quot.sound}. This manuscript
+summarizes those Lean results; it does not claim that the text itself
+was machine-checked. The global statements use all residue classes in
+the closed-sided region. They do not include a primitive-label-only
+limit theorem, a half-open boundary analysis, zero-counting
+asymptotics, or a sharp growth law for the highest zero. This
+AI-assisted research draft has not been refereed and asserts no
+priority.
+
+\begin{thebibliography}{1}
+\bibitem{CCR}
+S.~Carrillo Santana, G.~Cornelissen, and B.~Ringeling,
+\emph{Geodesic clustering of zeros of Eisenstein series for congruence groups},
+\href{https://arxiv.org/abs/2509.16108v3}{arXiv:2509.16108v3}, 2026.
+\end{thebibliography}
+\end{document}
