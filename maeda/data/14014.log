@@ -1,8 +1,0 @@
-26003: [14, 36, 122, 216, 779]; common proper degrees=30; long=None; odd=None; 4.87s
-26017: [2, 2, 6, 30, 62, 154, 185, 245, 481]; common proper degrees=8; long=None; odd=None; 5.48s
-26021: [1, 2, 4, 7, 27, 36, 71, 89, 120, 395, 415]; common proper degrees=8; long=None; odd=None; 4.65s
-26029: [1, 2, 7, 199, 958]; common proper degrees=0; long=None; odd=None; 5.29s
-26041: [1, 1, 17, 37, 79, 389, 643]; common proper degrees=0; long=(26041, 643); odd=None; 5.76s
-26053: [2, 5, 11, 74, 84, 212, 779]; common proper degrees=0; long=(26041, 643); odd=None; 5.28s
-26083: [4, 6, 17, 21, 50, 224, 299, 546]; common proper degrees=0; long=(26041, 643); odd=26083; 4.85s
-CERTIFIED irreducible and S_d

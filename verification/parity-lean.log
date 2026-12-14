@@ -1,7 +1,0 @@
-'Parity.B19.selfSimilar_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Parity.B19.p31' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Parity.Eta.stable' depends on axioms: [propext, Quot.sound]
-'Parity.Eta.modTwo' depends on axioms: [propext, Quot.sound]
-'Parity.Eta.evenExponent' depends on axioms: [propext, Quot.sound]
-'Parity.Eta.perturb' depends on axioms: [propext, Quot.sound]
-'Parity.Eta.modThree' depends on axioms: [propext, Classical.choice, Quot.sound]

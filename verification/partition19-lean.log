@@ -1,5 +1,0 @@
-Lean (version 4.21.0, x86_64-unknown-linux-gnu, commit 6741444a63ee, Release)
-'Partition19Certificate.computed' depends on axioms: [propext]
-'Partition19Certificate.inverse_check' depends on axioms: [propext]
-'Partition19Certificate.hecke31' depends on axioms: [propext, Quot.sound]
-'Partition19Certificate.precision' depends on axioms: [propext, Quot.sound]
