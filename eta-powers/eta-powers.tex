@@ -1,0 +1,78 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{proposition}{Proposition}
+\title{Elementary Notes on Eta-Power Parity and the Ramanujan Congruence}
+\author{Research draft for review}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+\noindent
+This note records arguments from a research exercise. It is not refereed and asserts no priority. The odd-prime counterexample at \(p=73\) has prior public proof and Lean material \cite{KZ73}; it is not a result of this note.
+
+\section{A positive proportion of primes with even progressions}
+Write \(f(q)=\prod_{n\ge1}(1-q^n)\) and
+\(f(q)^t=\sum_{n\ge0}c_t(n)q^n\). Keith and Zanello \cite[Conjecture A]{KZ} ask whether, for every positive odd \(t\), a positive proportion of primes \(p\) admit some \(0\le r<p^2\) such that
+\begin{equation}
+ c_t(p^2 n+kp+r)\equiv0\pmod2
+ \qquad(n\ge0,\ 1\le k<p). \tag{1}
+\end{equation}
+
+\begin{proposition}
+Conjecture A holds; in fact the same conclusion holds for every positive integer \(t\), with the base \(r\equiv-t/24\pmod{p^2}\) for the primes used in the proof.
+\end{proposition}
+\begin{proof}
+Let \(H_t(z)=\eta(6z)^{4t}\). The eta-quotient criterion at level \(36\) has both modularity sums equal to \(24t\); the weight is \(2t\), the character is trivial, and the orders at all cusps are positive from the cusp formula. Its coefficients are integral. In characteristic two,
+\[
+H_t\equiv q^t\prod_{n\ge1}(1-q^{24n})^t
+=\sum_{n\ge0}c_t(n)q^{24n+t}.
+\]
+By Serre's Hecke-annihilation theorem in the form stated in \cite[Theorem 2.5]{SB}, a positive proportion of primes \(p\equiv-1\pmod{72}\) satisfy \(T_pH_t\equiv0\pmod2\). For \(p\nmid m\), the coefficient of \(q^m\) in \(T_pH_t\) is just the coefficient of \(q^{pm}\) in \(H_t\). For \(0\le r<p^2\) chosen as stated,
+\[
+24(p^2n+kp+r)+t\equiv24kp\not\equiv0\pmod{p^2}
+\]
+is a multiple of \(p\). Thus its coefficient vanishes, which proves (1).
+\end{proof}
+
+\section{The literal case \(p=2\) of Conjecture B}
+Conjecture B in \cite{KZ} quantifies over every prime and asks for infinitely many odd exponents satisfying (1). For \(p=2\) no such exponent exists. The stronger odd-prime obstruction is known independently \cite{KZ73}.
+
+\begin{proof}
+In \(\mathbb F_2[[q]]\), \(f(q)^{32}=f(q^{32})\), so the first \(32\) coefficients of \(f(q)^t\) depend only on \(t\bmod32\). Euler's pentagonal number theorem gives, below degree 32, the support
+\(\{0,1,2,5,7,12,15,22,26\}\) of \(f(q)\).
+Writing \(t\) in binary and multiplying the corresponding copies with \(q\mapsto q^{2^i}\) gives the following witness degrees, all at least \(4\), with coefficient one.
+\[
+\begin{array}{c|rrrr@{\qquad}c|rrrr}
+t\bmod32& n\equiv0&1&2&3&t\bmod32& n\equiv0&1&2&3\\\hline
+1&12&5&22&7&17&12&5&18&7\\
+3&28&21&6&15&19&16&17&6&15\\
+5&4&13&6&7&21&4&13&6&7\\
+7&4&5&6&7&23&4&5&6&7\\
+9&8&5&10&7&25&8&5&10&7\\
+11&8&9&6&11&27&8&9&6&11\\
+13&4&9&6&7&29&4&9&6&7\\
+15&4&5&6&7&31&4&5&6&7
+\end{array}
+\]
+For \(p=2\) the required progression is \(4n+r+2\) with \(0\le r<4\); each listed witness in its residue class is at or beyond the required start. The cutoff at degree \(4\) is important for \(r=2,3\), since those cases skip the initial index in the class.
+\end{proof}
+
+\section{An elementary exercise modulo \(691\)}
+\begin{proposition}
+For positive integers \(m\), the congruence \(\tau(n^m)\not\equiv0\pmod{691}\) holds for all positive integers \(n\) if and only if \(690\cdot691\mid m\). In that case \(\tau(n^m)\equiv1\pmod{691}\) for all \(n\).
+\end{proposition}
+\begin{proof}
+By \(\tau(N)\equiv\sigma_{11}(N)\pmod{691}\) \cite{Ramanujan}, it suffices to test \(n=p^a\), by multiplicativity of the divisor sum. Put \(x=p^{11}\bmod691\); the sum is \(1+x+\cdots+x^{am}\). If \(m\) is divisible by \(690\cdot691\), it is one when \(x=0\), when \(x=1\), and when \(x\ne0,1\) by Fermat's little theorem and the geometric-sum formula.
+
+Conversely, if \(691\nmid m\), use \(p=6911\equiv1\pmod{691}\) and \(am\equiv-1\pmod{691}\). For \(\ell=2,3,5,23\), respectively, the primes \(1381,4583,89,271\) have orders \(\ell\) modulo \(691\). These orders are unchanged on raising to the eleventh power. If \(\ell\nmid m\), take \(am\equiv-1\pmod\ell\) to get a zero geometric sum. The prime and order assertions can be checked by trial division and repeated squaring. The four primes \(\ell\) have product 690, giving necessity.
+\end{proof}
+This is an application of a classical congruence, not a solution of Lehmer's nonvanishing conjecture.
+
+\begin{thebibliography}{9}
+\bibitem{KZ} W.\ J.\ Keith and F.\ Zanello, \emph{Parity of the coefficients of certain eta-quotients, III: Two special classes}, \href{https://arxiv.org/abs/2404.15716}{arXiv:2404.15716}.
+\bibitem{KZ73} \emph{Keith and Zanello's Conjecture B is false}, prior public paper, code and Lean archive, \href{https://doi.org/10.5281/zenodo.23014000}{doi:10.5281/zenodo.23014000}.
+\bibitem{SB} A.\ Singh and R.\ Barman, \emph{Proofs of some conjectures of Keith and Zanello on \(t\)-regular partition}, Pacific J.\ Math.\ 320 (2022), 425--436; \href{https://arxiv.org/abs/2201.07046}{arXiv:2201.07046}.
+\bibitem{Ramanujan} S.\ Ramanujan, \emph{On certain arithmetical functions}, Trans.\ Cambridge Philos.\ Soc.\ 22 (1916), 159--184.
+\end{thebibliography}
+\end{document}
+

@@ -1,0 +1,128 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor,hyperref}
+\definecolor{ink}{HTML}{164D63}
+\hypersetup{colorlinks=true,urlcolor=ink,citecolor=ink,pdftitle={Counting primitive representations by x squared plus 216 y squared}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathcal P}
+\newtheorem*{thm}{Theorem}
+\newtheorem*{lem}{Lemma}
+\setlength{\parindent}{1em}
+\begin{document}
+\noindent{\color{ink}\sffamily NUMBER THEORY \hfill RESEARCH NOTE}\par
+\smallskip\hrule
+\begin{center}
+{\LARGE Counting primitive representations by $x^2+216y^2$}\\[5pt]
+{\large A lattice argument for the Ballantine--Merca--Radu formula}
+\end{center}
+\noindent
+The factor $216=6\cdot6^2$ suggests first counting points on $x^2+6y^2=m$
+and then imposing $6\mid y$. The norm forces $2\mid y$; the remaining
+condition becomes a sum of signs modulo three. This gives a proof of the
+formula proposed in \cite[Conjecture 3.1]{bmr} without computing a class group.
+
+\section*{1. The formula}
+Call a representation primitive if its coordinates are coprime. Write $N_2(m)$
+for the number of primitive integer pairs $(x,Y)$ with $x^2+216Y^2=m$,
+counting signs separately. Let $\PP$ comprise the primes $p$ such that
+$x^2+216Y^2=jp$ has a primitive representation for some $j\in\{1,4,8\}$.
+By \cite[Proposition 2.9]{bmr}, this is equivalent to $N_2(p^2)>0$.
+\begin{thm}
+Let $m\equiv1\pmod{24}$ be positive, with every prime factor congruent
+to $1,5,7$ or $11$ modulo $24$. Write $m=\prod_{p\mid m}p^{e_p}$, and put
+\[
+ h=\#\{p:p\mid m\},\qquad s=\#\{p:p\mid m,\ p\notin\PP,\ 3\nmid e_p\}.
+\]
+Then
+\[
+ \boxed{\displaystyle N_2(m)=2^{h-s+1}\frac{2^s+2(-1)^s}{3}.}
+\]
+\end{thm}
+In the notation of \cite{bmr}, $h=k+n$ and $s=n-B(m)$, where $B(m)$
+counts \emph{indices} $i$ with $3\mid b_i$, including repeated exponents.
+For $m=1$ the two solutions are $(\pm1,0)$; henceforth take $m>1$.
+
+\section*{2. One lattice for each choice of roots}
+Set $t=\sqrt{-6}$ and write $Q(x+yt)=x^2+6y^2$.
+\begin{lem}
+For $w>1$ satisfying the hypotheses on $m$, each root $u^2\equiv-6\bmod w$
+gives exactly one primitive pair up to overall sign with
+$Q(x+yt)=w$ and $x\equiv uy\bmod w$. These account for all primitive pairs.
+\end{lem}
+\begin{proof}
+The lattice $L_u=\{(x,y)\in\Z^2:x\equiv uy\bmod w\}$ has determinant $w$.
+The ellipse $x^2+6y^2<4w$ has area $4\pi w/\sqrt6>4w$.
+By Minkowski's convex body theorem it contains a nonzero lattice point.
+Its norm is divisible by $w$. It cannot equal $2w$ modulo $3$ or $3w$
+modulo $8$, since $2$ is not a square modulo $3$ and $x^2+6y^2$ never
+equals $3$ modulo $8$. Thus its norm is $w$.
+
+Both $(x,y)$ and $(-6y,x)$ belong to $L_u$ and their determinant is $w$,
+so they form a basis. As $(u,1)\in L_u$, this implies $\gcd(x,y)=1$.
+Every vector in this basis has norm $w(a^2+6b^2)$ for integers $a,b$;
+only $(a,b)=(\pm1,0)$ give $w$. Conversely, in a primitive pair $y$ is
+invertible modulo $w$, giving the unique root $u=xy^{-1}$.
+\end{proof}
+\newpage
+\noindent{\color{ink}\sffamily PRIMITIVE REPRESENTATIONS \hfill THE SIGN COUNT}\par
+\smallskip\hrule
+\section*{3. Separating the prime factors}
+By quadratic reciprocity, $-6$ is a square modulo each allowed prime $p$.
+The two roots are simple and each lifts uniquely to every $p^e$.
+The Chinese remainder theorem and the lemma therefore give $2^h$
+primitive representations up to sign for each of $m$ and $m^2$.
+
+For each $p\mid m$, choose a primitive element $\beta_p\in\Z[t]$ of norm
+$p^2$ using the lemma. Evaluating $t$ at the two roots of $-6$ modulo $p$
+gives a pair of residues. Precisely one residue of $\beta_p$ is zero: their
+product is the norm, and simultaneous vanishing would make both coordinates
+divisible by $p$. Conjugation interchanges the two residues. Elements with
+norm prime to $p$ have two nonzero residues.
+
+Consequently, the products
+\[
+  \prod_{p\mid m}\gamma_p^{e_p},\qquad
+  \gamma_p\in\{\beta_p,\overline{\beta_p}\},
+\]
+are primitive of norm $m^2$ and pairwise distinct up to overall sign:
+the vanishing residue at each prime recovers the choice there. They exhaust
+the $2^h$ classes. Squaring a primitive element of norm $m$ preserves the
+vanishing residue at each $p$, hence gives a bijection onto these classes:
+the residues determine the roots modulo $p$ and therefore their unique lifts.
+
+\section*{4. The remaining congruence}
+If $Q(x+yt)=m$, then $x$ is odd and $3\nmid x$. Reduction modulo $8$
+gives $2\mid y$. Thus the desired condition is just $3\mid y$; passing to
+$Y=y/6$ preserves primitivity since $\gcd(x,6)=1$. For any element of
+norm prime to $3$, put
+\[
+ \lambda(x+yt)=y/x\in\mathbb F_3.
+\]
+As $t^2\equiv0\bmod3$, multiplication adds these slopes. Overall sign does
+not change them, and conjugation negates them. In particular
+$\lambda(\alpha^2)=2\lambda(\alpha)$, so squaring preserves the zero test.
+
+For norm $p^2$, the two classes are conjugate and their second coordinates
+are even. Hence $\lambda(\beta_p)=0$ precisely when $N_2(p^2)>0$, that is,
+$p\in\PP$. The test is $\sum_{p\mid m}\pm e_p\lambda(\beta_p)=0$.
+Here $h-s$ choices are free and $s$ contribute $\pm1$.
+If $A_s$ counts sign strings summing to zero modulo three, then
+$A_0=1$ and $A_{s+1}=2^s-A_s$: each nonzero sum has exactly one extension
+to zero. Thus $A_s=(2^s+2(-1)^s)/3$. Multiplication by $2^{h-s}$ and by
+two for the overall sign proves the theorem. \hfill$\square$
+
+\paragraph{Example.} For $217=7\cdot31$, neither $49$ nor $961$ has a
+primitive representation by $x^2+216Y^2$. Thus $h=s=2$, giving four
+solutions, namely $(\pm1,\pm1)$ with independent signs.
+
+\paragraph{Status.} An earlier online proof attempt \cite{db} uses the class
+group of discriminant $-864$. This unrefereed note makes no priority claim.
+
+{\small
+\begin{thebibliography}{9}
+\bibitem{bmr} C. Ballantine, M. Merca and C.-S. Radu,
+\href{https://doi.org/10.1007/s13398-025-01754-9}{Parity of 3-regular partition numbers and Diophantine equations},
+\emph{Rev. R. Acad. Cienc. Exactas Fis. Nat. Ser. A Mat.} \textbf{119} (2025), 105.
+\bibitem{db} MathDB, \href{https://mathdb.com/p/381901/the-exact-formula-conjecture-for-primitive-representations-b}{Problem 381901}, posted proof attempt, accessed 14 December 2026.
+\end{thebibliography}}
+\end{document}

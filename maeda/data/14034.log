@@ -1,0 +1,6 @@
+26003: [1, 3, 3, 4, 18, 21, 147, 447, 525]; common proper degrees=262; long=None; odd=None; 13.18s
+26017: [9, 10, 14, 74, 230, 832]; common proper degrees=8; long=None; odd=26017; 13.34s
+26021: [2, 2, 13, 147, 221, 784]; common proper degrees=0; long=None; odd=26017; 13.51s
+26029: [5, 62, 392, 710]; common proper degrees=0; long=None; odd=26017; 10.24s
+26041: [1, 3, 12, 13, 17, 25, 47, 133, 336, 582]; common proper degrees=0; long=None; odd=26017; 6.91s
+CERTIFIED irreducible and S_d

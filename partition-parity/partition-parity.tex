@@ -1,0 +1,194 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Liberation Serif}
+\usepackage{amsmath,amssymb,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\pf}{\par\noindent\textit{Proof.}\ }
+\newcommand{\done}{\hfill\(\square\)\par}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Fr}{\operatorname{Frob}}
+\setlength{\emergencystretch}{2em}
+\title{Parity patterns for regular partitions\\and powers of Euler's product}
+\author{Research draft for independent review}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give arguments for Keith and Zanello's Conjectures 9 and 11 on regular partitions and for a negative answer to their Question 43 on prime progressions for odd powers greater than three. A weight-one Eisenstein identity gives an exact factorization test at odd indices for 9-regular partitions. A cusp correction at level 38 produces a positive-density theorem at even indices for 19-regular partitions. Finally a theorem of Charlton, Mauth and Medvedovsky, together with Hecke recurrences and Chebotarev, gives infinitely many odd coefficients in every progression of squarefree modulus prime to six. No claim of priority is made.
+\end{abstract}
+
+\section{Notation and scope}
+Put \(q=e^{2\pi iz}\), \(f_d=\prod_{j\ge1}(1-q^{dj})\), and
+\(\eta(dz)=q^{d/24}f_d\). Define
+\[
+ \sum_{n\ge0}b_r(n)q^n=f_r/f_1,\qquad
+ \sum_{n\ge0}c_t(n)q^n=f_1^t .
+\]
+Thus \(b_r(n)\) counts partitions into parts not divisible by \(r\), with the empty partition counted once. Congruences of series below are coefficientwise modulo 2 unless indicated otherwise. A coefficient at a nonintegral index is zero. Densities of primes are natural densities relative to all primes.
+
+The numbering used here is that of \cite{KZ,KZ3}. The cases \(p=17,19,37\) for \(b_9\) and \(p=5\) for \(b_{19}\) occur in \cite[Theorems 8 and 10]{KZ}; further cases are in \cite[Theorems 1.2 and 1.4]{BSS}. The three arguments below concern the stated general questions, not the priority of individual cases. In particular, the separate \(p=73\) problem on prime-square progressions is not claimed here; see the public work \cite{prior}. This note is not externally refereed or formally verified.
+
+For clarity, the eta-quotient tests used below are those in \cite[Theorems 20 and 23]{KZ}: for \(U=\prod_{d\mid L}\eta(dz)^{r_d}\) of integral weight \(k=\frac12\sum r_d\), check that \(\sum dr_d\) and \(\sum(L/d)r_d\) vanish modulo 24. The character is given by the Kronecker symbol with numerator \((-1)^k\prod d^{r_d}\), and the order at a reduced cusp of denominator \(c\mid L\) is
+\[
+ \frac{L}{24c\gcd(c,L/c)}
+ \sum_{d\mid L}\frac{\gcd(c,d)^2r_d}{d}.
+\]
+
+\section{An exact test at odd indices for 9-regular partitions}
+\begin{theorem}\label{nine}
+For a positive odd integer \(n\) put \(N=(3n+1)/2\). Then \(b_9(n)\) is odd if and only if every prime power \(p^e\Vert N\) satisfies
+\[
+ \begin{cases}
+ e\equiv0\pmod2,&p\equiv\pm1\pmod9,\\
+ e\not\equiv2\pmod3,&\text{otherwise}.
+ \end{cases}
+\]
+In particular, \(3\) never needs to be tested since \(N\equiv2\pmod3\).
+\end{theorem}
+\pf The odd-part dissection in \cite[Section 5]{KZ} gives
+\(\sum_{j\ge0} b_9(2j+1)q^j\equiv f_1 f_9^2/f_3\).
+Consequently
+\[
+ F=\frac{\eta(3z)\eta(27z)^2}{\eta(9z)}
+   =\sum_{m\ge1}a(m)q^m
+   \equiv\sum_{j\ge0}b_9(2j+1)q^{3j+2}.
+\]
+Let \(\varepsilon\) be the nontrivial character modulo 3, let \(\omega=e^{2\pi i/3}\), and take the character \(\chi\) modulo 9 with \(\chi(2)=\omega\). Define
+\[
+ A(m)=\sum_{d\mid m}\chi(m/d)\overline{\chi(d)}\varepsilon(d),
+ \qquad E=\sum_{m\ge1}A(m)q^m .
+\]
+Both \(\chi\) and \(\bar\chi\varepsilon\) have conductor 9 (their restrictions to \(1+3\Z\) are nontrivial) and their product is odd. The two-character Eisenstein theorem \cite[Section 4.8]{DS} gives \(E\in M_1(\Gamma_0(81),\varepsilon)\) with zero constant term. Write \(\bar E\) for coefficientwise conjugation. We claim the exact identity
+\begin{equation}\label{identity}
+ F=\frac{E-\bar E}{2(\omega-\bar\omega)} .
+\end{equation}
+Indeed \(F\) has the same weight, level and character: the eta sums are \(48,24\) and the orders at denominators \(1,3,9,27,81\) are \(1,1,0,2,2\). Multiplying the product through degree 9 gives \(q^2-q^5-q^8\). For an explicit check on the right, the values of \(A(m)\) for \(1\le m\le9\) are
+\[
+ 1,\quad 1+2\omega,\quad0,\quad-2,\quad-1-2\omega,
+ \quad0,\quad-1,\quad-1-2\omega,\quad0 .
+\]
+The square of the difference would be a form of weight 2 and trivial character vanishing to order at least 20 at infinity. The valence bound is \(2\cdot108/12=18\), proving \eqref{identity}.
+
+For \(3\nmid m\), pairing complementary divisors gives
+\(\overline{A(m)}=\varepsilon(m)A(m)\). In particular
+\(A(N)=(\omega-\bar\omega)a(N)\). This cancellation is made \emph{before} reducing modulo 2. In the field \(\Z[\omega]/(2)\cong\F_4\), the factor \(\omega-\bar\omega\) equals 1. The multiplicative function \(A\) has local factors
+\[
+ A(p^e)\equiv\chi(p)^e\sum_{j=0}^e\chi(p)^j ,
+\]
+since \(\chi^{-2}=\chi\) on units. If \(\chi(p)=1\), equivalently \(p\equiv\pm1\pmod9\), the sum vanishes precisely for odd \(e\); otherwise the ratio has order three, so the sum vanishes precisely for \(3\mid e+1\). Multiplying in a field proves the criterion.\done
+
+\paragraph{Conjecture 9 of \cite{KZ}.}
+For a prime \(p\equiv\pm1\pmod9\), take \(0<\alpha<2p\) with \(3\alpha+1\equiv0\pmod{2p}\), and \(\beta=\lfloor2p/3\rfloor\). Then
+\[
+ \sum_{j\ge0}b_9(2pj+\alpha)q^j
+ \equiv q^\beta\sum_{k\ge0}b_9(2k+1)q^{pk}.
+\]
+Indeed \(h=(3\alpha+1)/(2p)\) is 1 or 2, and \(3\beta+h=2p\). The test integer is \(p(3j+h)\). Unless \(j\equiv\beta\pmod p\) it has \(p\)-valuation one. For \(j=pk+\beta\) it equals \(p^2(3k+2)\), with the same parity test as \(3k+2\). Iteration gives the stated self-similarities. In fact these are exactly the prime classes \(p\ne3\) for which multiplying \(N\) by \(p^2\) always preserves parity: for other odd primes start at \(N=2\), and for \(p=2\) start at \(N=5\).
+
+\section{A finite Frobenius principle}
+We record the standard Galois input in a form that covers non-eigenforms. In fixed weight \(k\ge2\) and level \(L\) with trivial character, write \(V\) for the reduction of the integral cusp-form lattice modulo 2. For a prime \(p\nmid2L\) and \(G\in V\), write \(a_m(G)=[q^m]G\); then
+\begin{equation}\label{hecke}
+ a_m(T_pG)=a_{pm}(G)+a_{m/p}(G).
+\end{equation}
+\begin{lemma}\label{finite}
+There is a finite Galois extension \(K/\Q\), unramified outside \(2L\), such that every operator \(T_p\) on \(V\), \(p\nmid2L\), is determined by the conjugacy class of \(\Fr_p\) in \(\Gal(K/\Q)\). Moreover for every integer \(D\ge1\) a positive proportion of primes have \(T_p=0\) on \(V\) and \(p\equiv-1\pmod D\).
+\end{lemma}
+\pf Over a finite extension of \(\Q_2\) choose an eigenbasis of normalized newforms and their oldform translates \(g(dz)\). For good primes all translates of \(g\) have the same eigenvalue. Their Fourier coefficients are integral. Choose \(a\ge0\) such that multiplying a lattice basis by \(2^a\) makes its coordinates in this eigenbasis integral. By Deligne's theorem \cite{Del}, the good eigenvalues are traces of two-dimensional 2-adic representations unramified outside \(2L\). Reduce stable lattices modulo \(2^{a+1}\) and take the compositum of the fixed fields of the kernels. Equal Frobenius classes give equal traces modulo \(2^{a+1}\), hence equal operators modulo 2 on the original lattice by the choice of \(a\). In particular this is not just a comparison of residual eigenvalues.
+
+For the last assertion, adjoin the \(D\)-th roots of unity and use Chebotarev's theorem for the class of complex conjugation. Each representation is odd, so that its trace at complex conjugation is zero. This proves the assertion, also a version of the annihilation principle used in \cite[Theorem 2.5]{SB}.\done
+
+\section{Even indices for 19-regular partitions}
+\begin{theorem}[Conjecture 11 of \cite{KZ}]\label{nineteen}
+For a prime \(p>3\), let \(0<\gamma<p\) satisfy \(8\gamma+3\equiv0\pmod p\) and let \(\delta=\lfloor3p/8\rfloor\). The primes satisfying
+\begin{equation}\label{b19}
+ \sum_{j\ge0} b_{19}(2pj+2\gamma)q^j
+ \equiv q^\delta\sum_{k\ge0} b_{19}(2k)q^{pk}
+\end{equation}
+have a positive rational natural density.
+\end{theorem}
+\pf Put \(B_0=f_{19}/f_1\) and \(\theta=q\,d/dq\). Since the operator \(1+\theta\) kills odd powers modulo 2, logarithmic differentiation gives
+\[
+ \sum_{k\ge0}b_{19}(2k)q^{2k}
+ \equiv B_0+\theta B_0
+ \equiv B_0\left(1+\sum_{n\ge1}(\sigma_1(n)+\sigma_1(n/19))q^n\right)
+\]
+with \(\sigma_1(x)=0\) for nonintegral arguments. We need a holomorphic lift of the parenthesis with a prescribed cusp zero. Write \(E_2(z)=1-24\sum_{n\ge1}\sigma_1(n)q^n\) and set
+\[
+ B=\frac{361E_2(19z)-37E_2(z)+36E_2(2z)}{24}.
+\]
+It is a linear combination of \(dE_2(dz)-E_2(z)\) for \(d=19,2\), hence lies in \(M_2(\Gamma_0(38))\). Its constant term is 15 and its other coefficients are
+\(37\sigma_1(n)-361\sigma_1(n/19)-36\sigma_1(n/2)\), as required modulo 2.
+
+The constant term of \(B\) at \(1/2\) is \((1-37+36)/24=0\). Indeed the limiting value of \(E_2(dz)\) slashed in weight two by a matrix with lower left entry \(c\) is \(\gcd(c,d)^2/d^2\): factor the product of \(\operatorname{diag}(d,1)\) with this matrix into a unimodular matrix and an upper triangular matrix with diagonal \((\gcd(c,d),d/\gcd(c,d))\), then use the transformation law of \(E_2\). The anomalous term tends to zero.
+
+Now put
+\[
+ F_{19}=(\eta(19z)/\eta(z))^4,\quad
+ R=(\eta(z)^2/\eta(2z))^{24},\qquad J=F_{19}B^4R .
+\]
+The eta sums at level 38 for \(F_{19}\) are \(72,-144\), and for \(R\) they are \(0,1368\); both characters are trivial. The orders are
+\[
+\begin{array}{c|rrrr}
+c&1&2&19&38\\ \hline
+F_{19}&-6&-3&6&3\\
+R&57&0&3&0\\
+B&\ge0&\ge1&\ge0&\ge0
+\end{array}
+\]
+so \(J\in S_{20}(\Gamma_0(38))\) with integral coefficients. The crucial point is that \(B^4\) cancels the pole at denominator 2; the pole at denominator 1 is harmless after multiplication by \(R\equiv1\). As \(F_{19}=q^3 B_0^4\), Frobenius gives
+\[
+ J\equiv q^3\sum_{k\ge0}b_{19}(2k)q^{8k}.
+\]
+For \(p\ne19\), \eqref{hecke} can contribute only at \(m\equiv3p\pmod8\). Write \(c=(8\gamma+3)/p\), so \(1\le c\le7\) and \(c=3p-8\delta\). At \(m=8j+c\), the first term on the right of \eqref{hecke} is \(b_{19}(2pj+2\gamma)\) modulo 2. The second is zero unless \(m=p(8k+3)\), equivalently \(j=pk+\delta\), when it is \(b_{19}(2k)\) modulo 2. Thus \eqref{b19} is exactly \(T_pJ=0\) modulo 2 away from the excluded primes. By Lemma~\ref{finite} this condition is a nonempty union of Frobenius classes. Chebotarev gives a positive rational density. No numerical value of this density is asserted.\done
+
+\section{Odd coefficients in squarefree progressions}
+\begin{theorem}[Question 43 of \cite{KZ3}, odd-exponent case]\label{pure}
+Let \(t>3\) be odd. If \(M\) is a prime, or a positive squarefree integer coprime to 6, every residue class modulo \(M\) contains infinitely many \(n\ge0\) for which \(c_t(n)\) is odd.
+\end{theorem}
+The restriction to odd \(t\) is essential at 2: for even \(t\) the series is a square modulo 2. In the stated range there is no all-even progression of prime difference, even after removing any finite initial segment.
+
+\begin{lemma}\label{avoid}
+Let \(0\ne G\in V\) as in Lemma~\ref{finite}, and let \(M\) be coprime to \(2L\). There is some \(u\) coprime to \(M\) with \(a_u(G)=1\). Furthermore, if \(p\mid M\) and \(p\nmid u\) with \(a_u(G)=1\), then \(a_{p^ju}(G)=1\) for some \(j>0\).
+\end{lemma}
+\pf If all coefficients at indices coprime to \(M\) vanish, this condition is preserved by \(T_r\) at every prime \(r\nmid 2LM\). For each \(p\mid M\), Chebotarev and Lemma~\ref{finite} provide such an \(r\) with \(T_r=T_p\) on \(V\). Thus \(T_p\) preserves the condition as well. Yet if the least nonzero index of \(G\) is divisible by \(p\), the least nonzero index of \(T_pG\) is that index divided by \(p\), by \eqref{hecke}. Remove all prime factors of \(M\) in turn to obtain a contradiction.
+
+For the second claim let \(\lambda_j\) be the functional \(H\mapsto a_{p^ju}(H)\) on \(V\), with \(\lambda_{-1}=0\). Then \(\lambda_{j+1}=\lambda_j T_p+\lambda_{j-1}\). The evolution of the pair \((\lambda_j,\lambda_{j-1})\) is invertible on a finite set, so the initial pair recurs. In particular some \(\lambda_j\), \(j>0\), equals \(\lambda_0\).\done
+
+\paragraph{Proof of Theorem \ref{pure}.}
+The eta test puts \(H_t=\eta(6z)^{4t}\) in \(S_{2t}(\Gamma_0(36))\) with trivial character. Modulo 2,
+\[
+ H_t\equiv\sum_{n\ge0} c_t(n)q^{24n+t}.
+\]
+We first need a good prime \(\ell\) with \(G=T_\ell H_t\ne0\) modulo 2. Set \(g=\gcd(24,t)\), \(m=24/g\), \(b=t/g\). In the notation of \cite{CMM}, \(P_t=\eta(mz)^t\) and \(H_t\equiv P_t(q^g)\). Theorem C in the published version of \cite{CMM} gives \(D(t)>0\) since \(t\) is odd and \(t>3\). By its definition there exist arbitrarily large primes \(\ell\) with odd coefficient in \(P_t\) at index \(\ell v\), where \(1\le v\le m\) is determined by \(\ell v\equiv b\pmod m\) for \(\ell>b\). Take \(\ell>24\) also. Since \(\ell\nmid gv\), equation \eqref{hecke} yields \(a_{gv}(G)=1\).
+
+Suppose now that \(M\) is squarefree and coprime to 6. Fix a target exponent \(s\bmod M\). Apply Lemma~\ref{avoid} to \(G\) and select a nonzero coefficient at \(u\) coprime to \(M\). For each prime \(p\mid M\) dividing \(s\), use its second assertion to multiply the current index by a positive power of \(p\) while keeping the coefficient nonzero. At the resulting index \(w\) we have \(a_w(G)=1\) and \(p\mid w\) exactly when \(p\mid s\) for \(p\mid M\). By squarefreeness there is a unit \(h\bmod M\) with \(hw\equiv s\pmod M\).
+
+The field \(K\) of Lemma~\ref{finite} is unramified outside 2 and 3, whereas \(\Q(\zeta_M)\) is unramified outside the primes dividing \(M\). Their intersection is \(\Q\), since there is no nontrivial number field unramified at all finite primes by Minkowski's discriminant bound. Thus Chebotarev gives infinitely many primes \(r\nmid 6Mw\) with \(r\equiv h\pmod M\) and \(\Fr_r\) conjugate to \(\Fr_\ell\) in \(K\). Then
+\[
+ a_{rw}(H_t)=a_w(T_r H_t)=a_w(G)=1,\qquad rw\equiv s\pmod M .
+\]
+As 24 is a unit modulo \(M\), the assertion follows by taking \(s=24B+t\) for any intended residue class \(B\).
+
+At modulus 2 the coefficients at 0 and 1 are odd. At modulus 3 the same two indices suffice for the first two classes. If \(t\equiv1\pmod4\), the coefficient at 2 is odd as well, since \(f_1^t\equiv f_1\bmod q^4\) in \(\F_2[[q]]\). Otherwise write \(t=3+2^hu\), with \(h\ge2\) and \(u\) odd. By Jacobi's identity the support of \(f_1^3\) modulo 2 consists of triangular numbers, none congruent to 2 modulo 3. Choose \(n\) from \(2^h,2^h+1\) congruent to 2 modulo 3. In \(f_1^3 f_{2^h}^u\) the coefficient there is 1 modulo 2, from the term at \(2^h\) in the second factor.
+
+To obtain infinitely many from any one witness at \(M=2,3\), put \(v=24n+t\). Lemma~\ref{finite} supplies infinitely many primes \(r\equiv-1\pmod{24M}\) with \(T_r H_t=0\) modulo 2. Evaluating at \(rv\) gives \(a_{r^2v}(H_t)=a_v(H_t)=1\), and \((r^2v-t)/24\equiv n\pmod M\).\done
+
+\begin{thebibliography}{99}
+\bibitem{KZ} W.~J. Keith and F. Zanello, \emph{Parity of the coefficients of certain eta-quotients}, J. Number Theory 235 (2022), 275--304. \href{https://arxiv.org/abs/2010.09881}{arXiv:2010.09881}.
+\bibitem{KZ3} W.~J. Keith and F. Zanello, \emph{Parity of the coefficients of certain eta-quotients, III: two special classes}, \href{https://arxiv.org/abs/2404.15716v3}{arXiv:2404.15716v3}, Question 43 (Question 39 in v2).
+\bibitem{BSS} R. Barman, A. Singh and G. Singh, \emph{Arithmetic properties of certain \(t\)-regular partitions}, \href{https://arxiv.org/abs/2209.01639}{arXiv:2209.01639}.
+\bibitem{SB} A. Singh and R. Barman, \emph{Proofs of some conjectures of Keith and Zanello on \(t\)-regular partition}, \href{https://arxiv.org/abs/2201.07046}{arXiv:2201.07046}.
+\bibitem{DS} F. Diamond and J. Shurman, \emph{A First Course in Modular Forms}, Graduate Texts in Mathematics 228, Springer, 2005.
+\bibitem{Del} P. Deligne, \emph{Formes modulaires et repr\'esentations \(\ell\)-adiques}, S\'eminaire Bourbaki 1968/69, exp.~355, Lecture Notes in Math. 179 (1971), 139--172.
+\bibitem{CMM} S. Charlton, L. Mauth and A. Medvedovsky, \emph{On the parity of coefficients of eta powers}, Res. Math. Sci. 12 (2025), 56, \href{https://doi.org/10.1007/s40687-025-00507-9}{doi:10.1007/s40687-025-00507-9}.
+\bibitem{prior} \href{https://github.com/mt0-svg/keith-zanello-73}{mt0-svg/keith-zanello-73}, public repository on the distinct prime-square question at 73.
+\end{thebibliography}
+\end{document}
+

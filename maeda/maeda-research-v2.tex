@@ -1,0 +1,410 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[hmargin=26mm,top=23mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,hyperref}
+\IfFontExistsTF{Liberation Serif}{\setmainfont{Liberation Serif}}{}
+\IfFontExistsTF{Liberation Mono}{\setmonofont[Scale=0.87]{Liberation Mono}}{}
+\definecolor{ink}{HTML}{174F6E}
+\hypersetup{colorlinks=true,linkcolor=ink,urlcolor=ink,citecolor=ink,
+  pdftitle={Maeda's conjecture in level one: finite certificates and transfer between indices}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newenvironment{proof}{\par\noindent\textit{Proof.} }{\unskip\nobreak\hfill\(\square\)\par\smallskip}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\M}{\mathcal M}
+\newcommand{\s}{\sigma}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{.19em}
+\linespread{1.04}
+\raggedbottom
+\title{\textbf{Maeda's conjecture in level one}\\[3pt]
+\large Finite certificates and transfer between Hecke indices}
+\author{}
+\date{\normalsize Second research draft, English edition \quad$\cdot$\quad 14 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For each of the 25 even weights from \(14002\) through \(14050\), we give a finite-field certificate that the characteristic polynomial of \(T_2\) is irreducible over \(\Q\) with full symmetric Galois group. A comparison of two differentiated Eisenstein series then gives the same conclusion, with the same splitting field, for every index \(2\le n\le10^{15}\) at each of these weights. More generally, for every fixed \(\varepsilon>0\), \(T_n\) is nonscalar for all sufficiently large weights \(k\) and \(2\le n\le\exp((\sqrt{2}/4-\varepsilon)\sqrt{k})\).
+We also study the first two distinct \(2\)-adic slopes, show that a single Galois orbit of eigenforms is equivalent to irreducibility at each power of \(2\), and give transfer criteria for odd prime powers and mixed indices. The arguments distinguish the finite arithmetic checked by Lean from the computations and mathematical proofs outside Lean. This unrefereed draft makes no claim of priority or of a proof of the conjecture in all weights.
+\end{abstract}
+
+\section{The two questions}
+Let \(k\) be a positive even integer. Write \(S_k=S_k(\mathrm{SL}_2(\Z))\), \(d=d_k=\dim S_k\), and
+\[
+ F_{n,k}(X)=\det(XI-T_n\mid S_k)\in\Z[X].
+\]
+Except when explicitly using lower weights, we take \(d>0\). Write \(\M_k(n)\) for the assertion that \(F_{n,k}\) is irreducible over \(\Q\) and that its Galois group on the roots is \(S_d\). The form of Maeda's conjecture considered here asks for \(\M_k(n)\) for every \(n>1\) and every such weight \cite{hida,ghitza}. There are two separate questions. Can one prove \(\M_k(2)\) for every \(k\)? Given one successful index at a fixed weight, which other indices inherit the conclusion?
+
+Ghitza and McAndrew \cite[Theorem 1.5]{ghitza} report a computation of \(\M_k(2)\) through weight \(14000\). Their Theorem 1.4, using Ahlgren's method, gives transfer from a successful index to \(2\le n\le10000\) and to primes \(p\le4000000\). Conrey, Farmer and Wallace \cite{cfw} obtain a prime-index criterion using residues modulo \(5\) and \(7\). Koo, Stein and Wiese \cite{ksw} study generation of the coefficient field by a single prime-index eigenvalue. For a related higher-level problem see \cite{bddd}. We do not use the withdrawn preprint \cite{withdrawn}.
+
+\begin{theorem}\label{thm:large}
+For every even weight \(14002\le k\le14050\) and every integer \(2\le n\le10^{15}\), the assertion \(\M_k(n)\) holds. At each fixed weight these polynomials have the same splitting field.
+\end{theorem}
+
+Sections \ref{sec:cert} and \ref{sec:eisen} prove this result. Only the index \(2\) requires a matrix computation at these weights. The remaining indices follow from an integer divisibility obstruction. The later sections study general weights without extrapolating the finite search.
+
+\begin{lemma}\label{lem:transfer}
+If \(F_{a,k}\) is irreducible, the operators \(T_n\) belong to the field \(\Q[T_a]\). If also \(\M_k(a)\) holds and \(d\ge2\), then a nonscalar \(T_n\) satisfies \(\M_k(n)\), with the same splitting field as \(T_a\).
+\end{lemma}
+\begin{proof}
+An irreducible characteristic polynomial of degree \(d\) is the minimal polynomial. The underlying rational vector space is one-dimensional over \(\Q[T_a]\), so its centralizer is this field. Hecke commutativity gives \(T_n=P(T_a)\) for some \(P\in\Q[X]\). Under \(S_d\) the ordered pairs of distinct roots form one orbit. Thus any collision under \(P\) makes all images equal, which makes the operator scalar by diagonalizability. Otherwise \(P\) is an equivariant bijection of the root sets. Their pointwise stabilizers coincide, giving equality of splitting fields.
+\end{proof}
+
+\section{Finite certificates for the index two}\label{sec:cert}
+Write \(k=4A+6b\) with \(b\in\{0,1\}\). For \(k\ge12\),
+\(d=\lfloor k/12\rfloor-\mathbf 1_{k\equiv2\bmod12}=\lfloor A/3\rfloor\).
+Use the forms
+\[
+ B=E_4^AE_6^b,\qquad x=\Delta/E_4^3,\qquad
+ f_j=Bx^j=\Delta^jE_4^{A-3j}E_6^b\quad(1\le j\le d).
+\]
+They begin with \(q^j\), hence form a basis by the dimension formula. Elimination in the first \(d\) coefficients is integral and unitriangular. With \(\s_u(n)=\sum_{a\mid n}a^u\), the inputs are
+\[
+ E_4=1+240\sum_{n\ge1}\s_3(n)q^n,\quad
+ E_6=1-504\sum_{n\ge1}\s_5(n)q^n,\quad
+ \Delta=q\prod_{n\ge1}(1-q^n)^{24}.
+\]
+For \(g=\sum a_mq^m\), the identity
+\[
+ [q^m]T_ng=\sum_{u\mid(m,n)}u^{k-1}a_{mn/u^2}
+\]
+gives integral matrices. The matrix of \(T_2\) requires the basis only through \(q^{2d}\).
+
+\subsection{Combining several reductions}
+For each prime \(\ell\) used in a certificate, verify that \(F_{2,k}\bmod\ell\) is squarefree. Let \(L_\ell\) be the list of degrees of its monic irreducible factors, with repetitions of degrees allowed. The Frobenius factorization theorem gives an element with this cycle type in the Galois group \(G\). Apply the following tests.
+\begin{enumerate}
+\item Intersect the sets of subset sums of the lists. If the intersection is \(\{0,d\}\), there is no proper monic factor over \(\Q\): such a factor has integral coefficients and its degree must occur in every set. Thus \(G\) is transitive.
+\item For each candidate block size \(b_0\mid d\), \(1<b_0<d\), find a row containing a length \(a\) for which there is no integer \(t\) with
+\[
+ t\mid a,\qquad 1\le t\le d/b_0,\qquad a/t\le b_0.
+\]
+Indeed, a cycle projects onto an orbit of \(t\) blocks and visits each of them \(a/t\) times. Excluding every size proves primitivity.
+\item Find a prime length \(p\le d-3\) in a row whose other lengths are prime to \(p\). Raising the permutation to the least common multiple of the other lengths gives a single \(p\)-cycle. Jordan's theorem \cite[Theorem 1.1]{jones} gives \(G\supseteq A_d\). A row with \(d-|L_\ell|\) odd then gives \(G=S_d\).
+\end{enumerate}
+
+\begin{proposition}\label{prop:large}
+The 25 weights in Theorem \ref{thm:large} satisfy \(\M_k(2)\).
+\end{proposition}
+\begin{proof}
+The 79 rows of \texttt{maeda-large-certificates.json} pass the tests above. The dimensions range from 1166 to 1170. For instance, the complete input at \(k=14002\), \(d=1166\), is
+\[
+\begin{array}{r|l}
+ \ell & L_\ell\\ \hline
+ 26003&1,1,2,5,51,281,825\\
+ 26017&4,4,10,62,1086\\
+ 26029&1,45,77,166,274,603
+\end{array}
+\]
+The only common subset sums are \(0,1166\). The first row supplies a \(281\)-cycle after taking a power, and it has odd sign. The three rows rule out all proper block sizes.
+
+The search in \texttt{explore\_weight.py} uses \(\Delta=(E_4^3-E_6^2)/1728\) and a characteristic polynomial. The replay in \texttt{verify\_large.py} instead builds \(\Delta\) from \(\theta\Delta=E_2\Delta\), where \(\theta=q\,d/dq\) and \(E_2=1-24\sum_{n\ge1}\s_1(n)q^n\). The divisions by \(m-1\) for \(2\le m\le2d\) are invertible in the indicated fields. It computes a monic minimal polynomial, checks that its degree is \(d\) (hence it equals the characteristic polynomial), and checks squarefreeness with the derivative. For a reported degree \(j\), it extracts the factors dividing \(X^{\ell^j}-X\) from the remaining polynomial. It verifies their total degree and excludes proper divisors of \(j\) by testing against \(X^{\ell^{j/p}}-X\) for each prime \(p\mid j\). No factor remains after all listed degrees. These two implementations share FLINT for finite-field arithmetic. The replay and the combinatorial checks cover all 25 weights.
+\end{proof}
+
+\paragraph{A small example.}
+The auxiliary file \texttt{verify\_maeda.py} recomputes the examples through weight 120. At weight \(36\), using columns for the images of the basis vectors, one obtains
+\[
+ M=\begin{pmatrix}1416&1&0\\34629120000&144384&-72\\
+ -17915904000000&-331776000&-6144\end{pmatrix},
+\quad
+ \begin{aligned}
+ F_{2,36}(X)={}&X^3-139656X^2\\
+ &-59208339456X\\
+ &-1467625047588864 .
+ \end{aligned}
+\]
+The cubic has no root modulo \(37\). Its discriminant \(606037485049196709344808901017600\) is a nonsquare modulo \(29\). Thus the transitive cubic group is not contained in \(A_3\), so is \(S_3\).
+
+\section{Eisenstein congruences and the index range}\label{sec:eisen}
+\begin{lemma}\label{lem:theta}
+Let \(\ell\ge5\) be prime, \(j\ge1\), and \(w=k-j(\ell+1)\ge4\). Suppose that \(\ell-1\nmid w\). There is an \(\ell\)-integral cusp form of weight \(k\) whose reduction is a nonzero simultaneous eigenvector for all \(T_n\) with \(\ell\nmid n\), with eigenvalues
+\[
+ E_j(n)=n^j\s_{w-1}(n)=\sum_{a\mid n}a^{k-1}(n/a^2)^j\quad\text{in }\F_\ell.
+\]
+\end{lemma}
+\begin{proof}
+Take \(G_w=-B_w/(2w)+\sum_{n\ge1}\s_{w-1}(n)q^n\), with \(B_w\) the Bernoulli number, and \(H=E_{\ell-1}\) normalized to have constant coefficient 1. By von Staudt--Clausen, \(H\equiv1\pmod\ell\) and \(wG_w\) is \(\ell\)-integral. For weight \(v\) use the bracket
+\[
+ R_v(g)=H\theta g-\frac{vg}{\ell-1}\theta H .
+\]
+The extra terms in the differentiated transformation laws cancel, giving a cusp form of weight \(v+\ell+1\). In the first step, even when \(\ell\mid w\), the derivative \(\theta G_w\) is integral and \(wG_w\) is \(\ell\)-integral. Thus \(R_w(G_w)\equiv\theta G_w\pmod\ell\). Each subsequent input is integral at \(\ell\). After \(j\) steps the resulting \(g_j\) has coefficients \(m^j\s_{w-1}(m)\bmod\ell\), with first coefficient 1. Since \(w-1\equiv k-1-2j\bmod(\ell-1)\), for \(\ell\nmid n\) we obtain
+\[
+ [q^m]T_ng_j\equiv(mn)^j\sum_{u\mid(m,n)}u^{w-1}\s_{w-1}(mn/u^2)
+ =(mn)^j\s_{w-1}(m)\s_{w-1}(n).
+\]
+This proves the claim; the last equality is the divisor-sum Hecke identity.
+\end{proof}
+
+\begin{theorem}\label{thm:fold}
+If \(n>1\) and \(T_n\) is scalar, then
+\[
+ \prod_{\substack{7\le\ell\le\sqrt{2k-8}-1\\\ell\ {\rm prime}}}\ell
+ \ \biggm|\ n\bigl(\s_3(n)-n\s_1(n)\bigr).
+\]
+In particular, for each fixed \(\varepsilon>0\) and all sufficiently large even \(k\), the operator \(T_n\) is nonscalar throughout \(2\le n\le\exp((\sqrt{2}/4-\varepsilon)\sqrt{k})\).
+\end{theorem}
+\begin{proof}
+For a prime in the product choose the unique \(1\le j\le(\ell-1)/2\) with \(j\equiv k/2-2\bmod ((\ell-1)/2)\). We have \((j+1)(\ell+1)\le(\ell+1)^2/2\le k-4\), and the two initial weights for \(j,j+1\) are congruent to \(4,2\) modulo \(\ell-1\), respectively. If \(\ell\nmid n\), a scalar matrix, necessarily an integer scalar in the triangular basis, forces \(n^j\s_3(n)\equiv n^{j+1}\s_1(n)\pmod\ell\) by Lemma \ref{lem:theta}. For \(\ell\mid n\) the extra factor \(n\) suffices. Pairing divisors gives
+\[
+ 0<\s_3(n)-n\s_1(n)=\sum_{\substack{ab=n\\a<b}}(a+b)(a-b)^2
+ <\s_3(n)\le\zeta(3)n^3.
+\]
+The strict positivity comes from \(a=1,b=n\). The logarithm of the prime product is \((\sqrt{2}+o(1))\sqrt{k}\) by the prime number theorem. It cannot exceed \(4\log n+\log\zeta(3)\) in the scalar case.
+\end{proof}
+
+\paragraph{Completion of Theorem \ref{thm:large}.}
+For all \(k\ge14000\), the product includes the 35 primes from \(7\) through \(163\). Their product \(P\) satisfies \(2P>3\cdot10^{60}\), by integer multiplication. Since \(\zeta(3)<1+\int_1^\infty t^{-3}\,dt=3/2\), the positive integer on the right is strictly less than \(P\) whenever \(2\le n\le10^{15}\). Thus nonscalarity in this interval is unconditional for all even \(k\ge14000\). Proposition \ref{prop:large} and Lemma \ref{lem:transfer} finish the proof for the stated 25 weights. \hfill\(\square\)
+
+
+\subsection{Three further consequences}
+Let \(\tau(n)\) count the positive divisors of \(n\). For \(J\ge1\) put \(X=(k-4)/J-1\), and let \(L(k,J)\) be the product of primes \(5\le\ell\le X\) satisfying
+\(\ell-1\nmid k-2j\) for every \(1\le j\le J\). For any fixed \(0<\delta<1/2\), uniformly in \(1\le J\le k^{1/2-\delta}\),
+\begin{equation}\label{eq:mass}
+ \log L(k,J)=(1+o(1))k/J .
+\end{equation}
+Indeed, each \(j\) excludes at most \(\tau(k-2j)\) primes; their total logarithmic cost over all \(j\) is \(O(Jk^{o(1)})=o(k/J)\), by the divisor bound. Apply the prime number theorem to the rest.
+
+\paragraph{Prime indices.}
+If \(T_p\) is scalar, with value \(c\), then for \(\ell\mid L(k,3)\) and \(\ell\ne p\) the three elements \(p,p^2,p^3\) solve \(Y^2-cY+p^{k-1}=0\) modulo \(\ell\), by Lemma \ref{lem:theta}. Two coincide, so \(p^2\equiv1\pmod\ell\). Omitting at most the factor \(p\) costs at most \(\log k\) in \eqref{eq:mass}. It follows that \(T_p\) is nonscalar for every prime \(p\le\exp((1/6-\varepsilon)k)\) and all sufficiently large \(k\), for each \(\varepsilon>0\).
+
+\paragraph{Indices with few divisors.}
+Set \(J=\tau(n)+1\), \(n>1\). Scalarity implies
+\[
+ L(k,J)\ \bigm|\ n\prod_{\substack{a\mid n\\a>1}}(a^2-1)<n^J,
+\]
+where the inequality refers to the integer on the right and uses \(\prod_{a\mid n}a^2=n^{\tau(n)}\).
+Otherwise for some prime in the product \(L(k,J)\), the value \(y_1=n\) among \(y_a=n/a^2\) is different from \(1\) and from every other \(y_a\). Consecutive differences of the constant eigenvalues in Lemma \ref{lem:theta} give
+\[
+ 0=\sum_y b_y y^{j-1},\qquad b_y=y(y-1)\sum_{a:y_a=y}a^{k-1},\qquad 1\le j\le\tau(n).
+\]
+The Vandermonde matrix on distinct \(y\)'s forces \(b_{y_1}=0\), contrary to \(b_{y_1}=n(n-1)\ne0\). In particular \eqref{eq:mass} rules out scalarity if \(J\le k^{1/2-\delta}\) and \(J^2\log n=o(k)\).
+
+\paragraph{Distinct eigenvalues of \(T_2\).}
+Write \(R(k)\) for the number of distinct complex roots of \(F_{2,k}\). Then
+\begin{equation}\label{eq:distinct}
+ R(k)\ge\tfrac12 k^{1/3}-O(1),\qquad R(k)\gg k^{677/1677}.
+\end{equation}
+For the first bound, take \(Y=k^{2/3}\), \(J=\lfloor k^{1/3}\rfloor-2\).
+The primes in \((Y/2,Y]\) have logarithmic mass \((1/2+o(1))Y\). Those with \(\ord_\ell(2)<J\) divide \(\prod_{r<J,\ r\ge1}(2^r-1)\), of logarithm less than \((\log 2)J^2/2\). Choose a remaining prime. All \(j=1,\ldots,J\) give admissible weights in Lemma \ref{lem:theta} except at most one, since \(2J<\ell-1\) for large \(k\). The values \(2^j\) are distinct and \(z\mapsto z+2^{k-1}/z\) is at most two-to-one. The number of distinct roots cannot increase under reduction: reduce the product of the distinct monic irreducible factors over \(\Q\).
+For the second bound take \(\alpha=0.677\) and \(Y=k^{1/(1+\alpha)}\). Kurlberg and Pomerance \cite[Lemma 20]{kp} give a positive proportion of primes with \(\ord_\ell(2)>\ell^\alpha\). Hence for some fixed \(c>0\) and every sufficiently large \(Y\) there is such a prime in \([cY,Y]\). Take \(J=\lfloor c^\alpha Y^\alpha/2\rfloor\) and repeat the argument. Neither bound gives simple spectrum or transitivity.
+
+\section{The first two distinct dyadic slopes}\label{sec:slopes}
+Fix a place above \(2\) and write \(v=v_2\), normalized by \(v(2)=1\) and \(v(0)=+\infty\). A slope means the valuation of a root, with multiplicity unless otherwise indicated. The minimum and its multiplicity are known; see Chiriac and Jorza \cite[\S1]{cjnewton} for background on work of Hatada and Emerton. A repeated slope need not be a repeated root. We give the local calculation needed to distinguish these notions.
+
+\begin{theorem}\label{thm:least}
+For \(d\ge2\) all roots of minimum slope are simple. The minimum \(s\) and its multiplicity \(h\) are
+\[
+ (s,h)=
+ \begin{cases}
+ (3,1)&k\equiv0\pmod4,\\
+ (4,1)&k\equiv2\pmod8,\\
+ (5,1)&k\equiv6\pmod{16},\\
+ (6,2)&k\equiv14\pmod{16}.
+ \end{cases}
+\]
+Except at weight \(30\), the next distinct slope \(t\) exists and satisfies \(s+3\le t\le14\) and \(t<(k-1)/2\). At weight \(30\) both slopes are \(6\).
+\end{theorem}
+
+\subsection{A bound for principal minors}
+Keep \(B,x,f_j\) from Section \ref{sec:cert}. Put \(f=\Delta(q^2)/\Delta(q)\) and \(h_\pm=f(\pm\sqrt q)\). The level-two identities used below are
+\begin{align*}
+ x&=\frac{f}{(1+256f)^3},&
+ \frac{E_4(q)}{E_4(q^2)}&=\frac{1+256f}{1+16f},&
+ \frac{E_6(q)}{E_6(q^2)}&=\frac{1-512f}{1-8f},\\
+ h_++h_-&=48f+4096f^2,&h_+h_-&=-f .
+\end{align*}
+Indeed \(f\) is a modular function on \(\Gamma_0(2)\) with a simple zero at infinity and a simple pole at \(0\), as \(f(-1/(2z))=1/(4096f(z))\) in the variable \(z\) with \(q=e^{2\pi iz}\). There are no other zeros or poles. The product of the classical invariant \(j(z)\) and \(f\) has at most a triple pole at \(0\), so is a polynomial of degree at most three in \(f\), by successive cancellation of its principal part. Using
+\(f=q+24q^2+300q^3+2624q^4+O(q^5)\) gives \(j(z)f=(1+256f)^3\). The Fricke involution gives \(j(2z)=(1+16f)^3/f^2\). The two ratios follow from \(E_6^2=E_4^3-1728\Delta\) and the constant terms. Finally \(h_+,h_-,1/(4096f)\) are the three roots of
+\(T^2(1+256f)^3-f(1+16T)^3=0\); compare coefficients.
+
+Let \(U\sum a_nq^n=\sum a_{2n}q^n\), \(Vg(q)=g(q^2)\). Thus \(T_2=U+2^{k-1}V\). If \(S_u=(h_+^u+h_-^u)/2\), then \(S_0=1,\ S_1=24f+2048f^2\), and \(S_u=(48f+4096f^2)S_{u-1}+fS_{u-2}\) for \(u\ge2\).
+Averaging at the two square roots of \(q\) gives
+\[
+ \frac{Uf_j}{B}=\sum_{u\ge j}g_{uj}S_u,\qquad
+ g_{uj}=[T^u]\,T^j(1+256T)^{A-3j}(1+16T)^{-A}
+ \left(\frac{1-512T}{1-8T}\right)^b .
+\]
+Binomial expansion gives \(v(g_{uj})\ge3(u-j)\). Induction gives \([f^a]S_u=0\) when \(u>2a\), and \(v([f^a]S_u)\ge4(2a-u)-1\) otherwise. The inverse series \(f=x(1+256f)^3\) has \(v([x^i]f^a)\ge8(i-a)\), by writing \(256f=G(256x)\) for the integral series \(G(y)=y(1+G(y))^3\). For \(u\le2a\le2i\) the combined lower bound is
+\[
+ 3(u-j)+4(2a-u)-1+8(i-a)\ge3(2i-j)-1 .
+\]
+The \(V\)-term is integral after removing \(2^{k-1}\), and \(k-1\ge3(2i-j)-1\) for \(i,j\le d\). Thus for \(M_{ij}=[x^i](T_2 f_j/B)\), principal submatrix \(M_I\), and elementary symmetric functions \(e_j\) of the roots,
+\begin{equation}\label{eq:minor}
+ v(M_{ij})\ge3(2i-j)-1,\qquad
+ v(\det M_I)\ge\sum_{i\in I}(3i-1),\qquad
+ v(e_j)\ge L_j:=(3j^2+j)/2 .
+\end{equation}
+
+\subsection{How the finite congruences give all weights}
+Suppose \(d\ge8\), hence \(A\ge24\). Put \(C_i=\binom Ai\). Each row in the following table asserts \(e_j\equiv R\bmod 2^L\):
+\[
+\begin{array}{ccrrl}
+ b&j&L&N&R\\ \hline
+ 0&1&7&2&24-16A\\
+ 0&2&13&4&1024+3072A\\
+ 0&3&22&8&2^{21}(C_1+C_2)\\
+ 0&4&37&13&0\\
+ 1&1&9&3&288+240A+256C_2\\
+ 1&2&15&5&2^{12}(2+5C_2+6C_3)\\
+ 1&3&26&9&2^{25}(C_1+C_2+C_3+C_4)\\
+ 1&4&41&14&2^{40}(C_5+C_6)
+\end{array}
+\]
+By \eqref{eq:minor} it suffices to use sets \(I\) with \(\sum_{i\in I}i\le N=\lfloor(L-1+j)/3\rfloor\), hence maximum index at most \(N-j(j-1)/2\le8\). The \(V\)-term disappears since \(k\ge96\). The \(U\)-part of entry \((i,u)\) vanishes for \(2i<u\); otherwise it is an integer-valued polynomial in \(A\) of degree at most \(2i-u\), by the displayed binomial expansion. Each retained minor has degree at most \(\sum_{i\in I}i\). Checking the claimed congruence at \(A=24,\ldots,24+N\) suffices: all forward differences of the discrepancy there are multiples of \(2^L\), and the Newton expansion in \(\binom{A-24}{i}\) gives every \(A\ge24\). The script \texttt{verify\_simple\_root.py} evaluates the required matrices through \(q^{16}\) with integers.
+
+\paragraph{Proof of Theorem \ref{thm:least}.}
+For \(b=0\), the trace has valuation 3. For \(b=1\) and \(A\) odd or \(A\equiv0\bmod4\), its valuation is 4 or 5, respectively. In each case \(v(e_j)>jv(e_1)\) for \(j\ge2\), using the table through \(j=4\) and \eqref{eq:minor} thereafter. For \(b=1,\ A\equiv2\bmod4\), the table gives
+\[
+ v(e_1)\ge6,\quad v(e_2)=12,\quad v(e_j)\ge12+9(j-2)\quad(j\ge3).
+\]
+The Newton polygon yields the stated \((s,h)\). In all cases \(v(e_j)\ge js+3(j-h)\) for \(j>h\): for \(j\le4\) use the table, including \(v(e_2)\ge13\) for \(b=1,\ A\equiv0\bmod4\); for \(j\ge5\) use \(L_j\ge9j-6\). Taking \(j=h+u\), where \(u\) is the multiplicity of \(t\), gives \(hs+ut=v(e_{h+u})\), so \(t\ge s+3\).
+
+For the upper bound the table gives the following exact values \(v(e_j)=w\) with \(j>h\), by reduction of the binomial coefficients:
+\[
+\begin{array}{c|c|c}
+ b&A\bmod8&(j,w)\\\hline
+ 0&0,4&(2,10)\\
+ 0&3,7&(2,11)\\
+ 0&1,2,5,6&(3,21)\\
+ 1&0&(2,13)\\
+ 1&7&(2,12)\\
+ 1&1,2,3,4&(3,25)\\
+ 1&5,6&(4,40)
+\end{array}
+\]
+Since \(hs+(j-h)t\le w\), substitution gives \(t\le14<(k-1)/2\). The 36 weights with \(2\le d\le7\) are checked separately from the full matrices by \texttt{verify\_two\_slopes.py} and \texttt{verify\_simple\_root.py}; they also give the local residues used below. At \(k=38\) the slopes are \(5,8\); at \(k=62\) they are \(6,6,14,14\). Thus both numerical endpoints are attained.
+
+It remains to distinguish the two roots when \(h=2\). Write them as \(64a,64a'\). The pair is stable under the local Galois group, hence \(S=a+a'\) and \(P=aa'\) lie in \(\Z_2\). All other roots divided by 64 have valuation at least 3, so
+\[
+ S\equiv e_1/64\pmod8,\qquad P\equiv e_2/4096\pmod8 .
+\]
+For \(A\equiv6\bmod8\), \(X^2-SX+P\) reduces to \(X^2+X+1\), giving an unramified quadratic field. For \(A\equiv2\bmod8\), \(S\) is even and the table gives
+\[
+\begin{array}{c|rrrr}
+ A\bmod32&2&10&18&26\\\hline
+ S/2\bmod4&0&3&2&1\\
+ P\bmod8&7&3&7&3\\
+ (S/2)^2-P\bmod8&1&6&5&6
+\end{array}
+\]
+The last row is nonzero. Its entries correspond respectively to the split algebra, a ramified quadratic field, the unramified quadratic field, and a ramified quadratic field: units congruent to 1 modulo 8 are squares, the square class of 5 gives the unramified extension, and valuation 1 gives an Eisenstein quadratic. In particular the two roots are always distinct. \hfill\(\square\)
+
+\begin{corollary}\label{cor:orbit}
+For \(d>0\), the normalized simultaneous eigenforms constitute one Galois orbit if and only if \(F_{2,k}\) is irreducible. Even without transitivity, every minimum-slope eigenform \(g\) has coefficient field \(\Q(a_2(g))\).
+\end{corollary}
+\begin{proof}
+Normalized eigenforms form a basis and \(g\mapsto a_2(g)\) is equivariant. The cardinality of a fiber is the multiplicity in \(F_{2,k}\). By the theorem at least one fiber is a singleton, so transitivity on forms forces every fiber to be a singleton. Conversely, irreducibility gives distinct roots in a single orbit. The stabilizer of any simple root fixes its unique eigenform, proving the field assertion. The case \(d=1\) is immediate.
+\end{proof}
+
+
+\section{Prime powers and fixed coprime factors}
+For a prime \(p\), write \(Q=p^{k-1}\). Hecke recursion gives \(T_{p^r}=D_r(T_p)\), where
+\[
+ D_0=1,\qquad D_1=X,\qquad D_{r+2}=XD_{r+1}-QD_r .
+\]
+The next lemma uses a valuation at a prime \emph{different} from \(p\).
+
+\begin{lemma}\label{lem:ratio}
+Let \(w\) be an additive valuation over \(l=2\) or \(3\), with \(w(l)=1\), and let \(w(Q)=0\). Suppose \(x,y\ne0\), \(x^2\ne y^2\), \(w(x),w(y)\ge1\). For \(l=2\) suppose also that \(w(x-y)>1\). Then \(D_r(x),D_r(y)\) never vanish, and \(r\mapsto D_r(x)/D_r(y)\) is injective on the nonnegative integers.
+\end{lemma}
+\begin{proof}
+Put \(A=-x^2/Q,\ B=-y^2/Q\), so \(w(A),w(B)\ge2\). For \(\epsilon=0,1\) define
+\[
+ H_0(h)=h(h+1),\quad H_1(h)=(h+1)^2,\qquad
+ P_j(U)=\prod_{i=0}^{j-1}(U-H_\epsilon(i)).
+\]
+For fixed \(\epsilon\), put \(R_h(Z)=\sum_{j=0}^h P_j(H_\epsilon(h))Z^j/(2j+\epsilon)!\). Then
+\[
+ D_{2h+\epsilon}(x)=(-Q)^h x^\epsilon(h+1)^\epsilon R_h(A).
+\]
+Indeed, \((h+1)^\epsilon P_j(H_\epsilon(h))/(2j+\epsilon)!=\binom{h+j+\epsilon}{2j+\epsilon}\), giving the binomial expansion of the recurrence. All terms of \(R_h(A)\) and \(R_h(B)\) beyond the constant term have positive valuation. For \(l=3\) this follows from \(w((2j+\epsilon)!)\le j\), with strict inequality for \(\epsilon=0,\ j>0\). For \(l=2\) the valuation equals \(2j-s_2(j)\), where \(s_2(j)\) is the binary digit sum. Thus both values are units, proving nonvanishing.
+
+For distinct \(h,g\) let \(H=H_\epsilon(h),G=H_\epsilon(g)\). Divide \(R_h(A)R_g(B)-R_h(B)R_g(A)\) by \((A-B)(H-G)\). Grouping terms with \(j>i\ge0\) gives summands
+\[
+ \frac{A^j B^i-A^i B^j}{A-B}\,
+ \frac{P_j(H)P_i(G)-P_i(H)P_j(G)}{H-G}\,
+ \frac{1}{(2j+\epsilon)!(2i+\epsilon)!}.
+\]
+The first quotient is homogeneous of degree \(j+i-1\), and both quotients are integral polynomials. The term \((1,0)\) is \(1/(2+\epsilon)!\). For \(l=3\) its valuation is \(0\) or \(-1\) according as \(\epsilon=0\) or \(1\); all other terms have valuation at least \(1\) or \(0\), respectively. For \(l=2\) the lower bound is \(s_2(j)+s_2(i)-2\). Only \(i=0\), \(j\) a power of 2 can attain \(-1\). If \(j>1\), then \(A/4\) and \(B/4\) have the same residue by \(w(x-y)>1\), so
+\[
+ \frac{A^j-B^j}{4^{j-1}(A-B)}=\sum_{u=0}^{j-1}(A/4)^{j-1-u}(B/4)^u
+\]
+has zero residue. Thus \((1,0)\) is the unique term of minimum valuation in both cases, proving injectivity within a parity class.
+
+For either prime, factoring \(A^j-B^j\) and using the same factorial bounds gives \(w(R_h(A)-R_h(B))\ge w(A-B)-1\). Equality of ratios at opposite parities would express \(x/y\) as a quotient of two units of the form \(R_h(A)/R_h(B)\). Hence
+\[
+ w(x-y)-w(y)=w(x/y-1)\ge w(A-B)-1=w(x-y)+w(x+y)-1,
+\]
+impossible since \(w(y),w(x+y)\ge1\).
+\end{proof}
+
+\begin{theorem}\label{thm:transfer}
+For \(d>0\) the following conditions are equivalent:
+\begin{enumerate}
+\item The normalized eigenforms form one Galois orbit.
+\item \(F_{2^r,k}\) is irreducible over \(\Q\) for some \(r\ge1\).
+\item For every \(r\ge1\), \(F_{2^r,k}\) is irreducible and has the same splitting field as \(F_{2,k}\).
+\end{enumerate}
+If \(p\) is odd and \(\M_k(p)\) holds, assume also \(\tr T_p\ne0\) when \(d=2\). Then \(\M_k(p^r)\) holds with unchanged splitting field for every \(r\ge1\). For \(p=2\) or such an odd \(p\), assuming \(\M_k(p)\), fix \(m\) coprime to \(p\) with \(T_m\ne0\). There is at most one \(r\ge0\) for which \(\M_k(p^rm)\) fails.
+\end{theorem}
+\begin{proof}
+We may suppose \(d\ge2\). Condition 3 implies 2, and 2 implies 1 by equivariance and separability. Under condition 1, Corollary \ref{cor:orbit} gives irreducibility at \(2\). In particular all roots are nonzero. Chiriac and Jorza \cite[Theorem 1]{cjtrace} give \(\tr T_2\ne0\). If two roots were negatives, transitivity would pair off the entire root set and the trace would vanish. By Hatada's congruence as recorded in \cite[Lemma 2.1]{chiriac}, \(a_2/3\) is an algebraic integer for each normalized eigenform. Hence Lemma \ref{lem:ratio} applies at \(l=3\) with \(Q=2^{k-1}\) to any two distinct roots. Since their ratio at \(r=0\) is 1, their images cannot agree for any positive \(r\). The resulting bijection is equivariant, proving 3 without a symmetric-group hypothesis.
+
+For odd \(p\), Rustom \cite[Theorem 8.1]{rustom} gives \(a_p\equiv1+p^{k-1}\pmod {128\overline{\Z}_2}\); the congruence modulo 4 suffices here. Thus distinct roots satisfy the valuation hypotheses at \(l=2\). Their squares differ: for \(d\ge3\) double transitivity would otherwise force every square equal, and for \(d=2\) this is the trace hypothesis. Apply Lemma \ref{lem:ratio} as before. The trace restriction matters: an opposite pair would make \(T_{p^2}\) scalar.
+
+Finally \(\Q[T_p]\) is a field, so the corresponding eigenvalues \(c,c'\) of \(T_m\) are nonzero. Equality of the two \(T_{p^rm}\) eigenvalues would require \(D_r(x)/D_r(y)=c'/c\). This happens for at most one \(r\); for every other \(r\), Lemma \ref{lem:transfer} applies.
+\end{proof}
+
+\paragraph{Without transitivity.}
+For \(p=2\) the same argument distinguishes any two nonzero roots of unequal square, whether or not they are conjugate. For odd \(r\) the map \(D_r\) also separates opposites and distinguishes zero from nonzero roots. For \(r=2h>0\), \(D_r(0)=(-Q)^h\) cannot coincide with \(D_r(x)\) for \(x\ne0\): set \(\epsilon=0,B=0,g=0\) in the normalized alternating sum above. Its first term \(1/2\) is a 3-adic unit and all remaining terms have positive valuation. Thus \(R_h(A)\ne1\). Since \(D_2(X)=X^2-Q\), the Galois sets with multiplicities for odd and even positive \(r\) agree with those for \(T_2\) and \(T_4\), respectively.
+
+\paragraph{Fixed odd part under the one-orbit hypothesis.}
+Assume condition 1, let \(g\) be one eigenform, and put \(K=\Q(a_2(g))\), \(K_r=\Q(a_{2^rm}(g))\) for odd \(m\) with \(T_m\ne0\). No two distinct embeddings of \(K\) can agree on both \(K_r\) and \(K_u\) for \(r\ne u\), by the ratio argument. Thus \(K_rK_u=K\). Fixing one embedding, there are \([K:K_r]-1\) others with the same restriction to \(K_r\). These sets are disjoint, giving
+\[
+ \sum_{r\ge0}([K:K_r]-1)\le d-1 .
+\]
+In particular at most \(d-1\) indices here have reducible characteristic polynomial: it is the minimal polynomial of \(a_{2^rm}(g)\) raised to the power \([K:K_r]\).
+
+\paragraph{A sufficient test with no exceptional exponent.}
+Assume \(\M_k(2)\), \(d\ge2\), \(k\ne30\), \(m\) odd and \(r\ge1\). If \(e=v_2(\s_1(m))\le\min(3r,6)\), then \(\M_k(2^rm)\) holds. In fact Rustom's congruence and the Hecke recurrence give \(a_m\equiv\s_{k-1}(m)\bmod128\overline{\Z}_2\). For odd \(j\), \(\s_j(m)/\s_1(m)\) is a 2-adic unit: for each \(p^a\parallel m\) its local factor is the ratio of the two odd sums \(\sum_{i=0}^{j-1}p^{(a+1)i}\) and \(\sum_{i=0}^{j-1}p^i\). Thus all \(a_m\) have valuation \(e\). At either slope \(u=s,t<(k-1)/2\), the leading term of \(D_r(x)\) uniquely minimizes valuation, since the other terms contain \(Q^i x^{r-2i}\) with \(i>0\). The two product eigenvalues have valuations \(rs+e\) and \(rt+e\). Apply Lemma \ref{lem:transfer}. In particular this includes every odd square \(m\). The same comparison, if \(T_m\ne0\) but its two eigenvalues \(c_s,c_t\) have unknown valuations, bounds any exceptional exponent by
+\[
+ r=\frac{v_2(c_s)-v_2(c_t)}{t-s}\le\frac{v_2(\det T_m)}{3}.
+\]
+
+\paragraph{Weight 30.}
+Here \(F_{2,30}=X^2-8640X-454569984\) has roots \(64a,64b\) with \(a+b=135,\ ab=-110979\). Write \(D_r(64X)=64^rD'_r(X)\), where \(D'_r\) uses \(Q'=2^{17}\). The reductions of \(a,b\) are the two elements of order 3 in \(\F_4^\times\). Their difference is a unit, and \(a^3-b^3=4\cdot32301(a-b)\). Thus \(v_2(a^r-b^r)=0\) if \(3\nmid r\), and \(2+v_2(r)\) otherwise: odd powers preserve the valuation of the difference of the two cubes and each squaring increases it by one. For odd \(m\) the two eigenvalues \(c_a,c_b\) of \(T_m\) differ by the coefficient of \(64(a-b)f_2\), since the normalized eigenforms differ by this multiple of the second basis vector. The odd coefficients of \(f_2=\Delta^2 E_6\) are divisible by 8, as \(E_6\equiv1\bmod8\) and \((1-X)^{24}\equiv(1-X^2)^{12}\bmod8\). Thus \(v_2(c_a-c_b)\ge9\). If \(e\le6\), equality of the product eigenvalues would force \(v_2(D'_r(a)-D'_r(b))\ge9-e\). Since \(D'_r(X)\equiv X^r\bmod2^{17}\), this requires \(3\cdot2^{7-e}\mid r\). All other positive exponents give transfer.
+
+
+\section{Verification boundary and open questions}
+This English edition selects the finite certificates, local calculations, and index-transfer results of the second draft. The files in the accompanying repository have different logical roles:
+\begin{itemize}
+\item \texttt{MaedaLarge.lean} takes the recorded factor degrees as inputs. It checks the row sizes, trial division, common subset sums, block exclusions, isolated prime cycles and signs, as well as the prime-product inequality in Theorem \ref{thm:large}. The matrix and factor-degree computations are separate Python checks, not Lean derivations.
+\item \texttt{Maeda36.lean} checks the truncated basis and integer arithmetic behind the cubic example, including the no-rational-root and nonsquare tests after clearing denominators. \texttt{Maeda30.lean} checks a separate finite congruence certificate for the exceptional weight, not the general ratio lemma.
+\item \texttt{Odd128.lean} verifies a finite table of coefficient congruences. \texttt{TwoSlopes.lean} checks abstract numerical deductions under explicit valuation hypotheses. Neither establishes the general modular-form input in Lean.
+\end{itemize}
+Run \texttt{verify\_large.py} to replay Section \ref{sec:cert}. For Section \ref{sec:slopes} use \texttt{verify\_simple\_root.py} and \texttt{verify\_two\_slopes.py}. The full 25-weight replay belongs to the recorded computation; the separate release smoke test covers only weight \(14002\). The mathematical arguments applying the modular-form theory, the Frobenius criterion and Jordan's theorem lie outside the formal checks.
+
+One simple root suffices to convert a one-orbit theorem into irreducibility, but it does not prove there is only one orbit. A transitive group need not be the full symmetric group either. The finite certificates settle both questions for the specified weights. There is no argument here that enough auxiliary primes with the required factorization patterns exist at every weight, nor that every nontrivial Hecke index is nonscalar.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{bddd} D. Banerjee, D. Das, S. Das, T. Mandal and S. Mondal,
+\href{https://arxiv.org/abs/2605.26771}{Towards a generalized Maeda conjecture for modular forms with quadratic nebentypus}, arXiv:2605.26771 (2026).
+\bibitem{withdrawn} P. Bengoechea, \href{https://arxiv.org/abs/1703.02840}{Galois orbits of modular forms}, arXiv:1703.02840 (withdrawn; not used).
+\bibitem{chiriac} L. Chiriac, \href{https://doi.org/10.1017/S0004972726101889}{Congruences for Hecke eigenvalues via period polynomials}, Bull. Aust. Math. Soc. (2026).
+\bibitem{cjnewton} L. Chiriac and A. Jorza, \href{https://web.pdx.edu/~chiriac/papers/bc.pdf}{Newton polygons of Hecke operators}, author manuscript.
+\bibitem{cjtrace} L. Chiriac and A. Jorza, \href{https://arxiv.org/abs/2202.03461}{The trace of \(T_2\) takes no repeated values}, arXiv:2202.03461 (2022).
+\bibitem{cfw} J. B. Conrey, D. W. Farmer and P. J. Wallace, \href{https://arxiv.org/abs/math/9811179}{Factoring Hecke polynomials modulo a prime}, Pacific J. Math. \textbf{196} (2000), 123--130.
+\bibitem{ghitza} A. Ghitza and A. McAndrew, \href{https://tcms.org.ge/Journals/ASETMJ/Volume5_2/Xpapers/tmj5_2_5.pdf}{Experimental evidence for Maeda's conjecture on modular forms}, Tbilisi Math. J. \textbf{5} (2012), Special Issue, 55--69.
+\bibitem{hida} H. Hida and Y. Maeda, \href{https://msp.org/pjm/1997/181-3/pjm-v181-n3-p09-p.pdf}{Non-abelian base change for totally real fields}, Pacific J. Math. \textbf{181} (1997), no. 3, 189--217.
+\bibitem{jones} G. A. Jones, \href{https://arxiv.org/abs/1209.5169}{Primitive permutation groups containing a cycle}, Bull. Aust. Math. Soc. \textbf{89} (2014), 159--165.
+\bibitem{ksw} W. K. Koo, W. Stein and G. Wiese, \href{https://jtnb.centre-mersenne.org/articles/10.5802/jtnb.633/}{On the generation of the coefficient field of a newform by a single Hecke eigenvalue}, J. Théor. Nombres Bordeaux \textbf{20} (2008), 373--384.
+\bibitem{kp} P. Kurlberg and C. Pomerance, \href{https://www.impan.pl/shop/en/publication/transaction/download/product/82225}{On the periods of the linear congruential and power generators}, Acta Arith. \textbf{119} (2005), 149--169.
+\bibitem{rustom} N. Rustom, \href{https://arxiv.org/abs/1710.00928}{Congruences modulo prime powers of Hecke eigenvalues in level 1}, arXiv:1710.00928.
+\end{thebibliography}
+\end{document}
