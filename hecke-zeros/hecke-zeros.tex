@@ -1,8 +1,6 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[margin=25mm]{geometry}
-\usepackage{amsmath,amssymb,amsthm,hyperref}
-\usepackage{fontspec}
-\IfFontExistsTF{Liberation Serif}{\setmainfont{Liberation Serif}}{}
+\usepackage{amsmath,amssymb,amsthm,xcolor,hyperref}
 \hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
 \setlength{\emergencystretch}{2em}
 \newtheorem{theorem}{Theorem}
@@ -10,12 +8,22 @@
 \newcommand{\ZZ}{\mathbb Z}
 \newcommand{\F}{\mathcal F}
 \newcommand{\lean}[1]{\texttt{#1}}
-\title{Zeros of Hecke-Type Eisenstein Series\\[3pt]
-\large Shortest denominators, the odd-level threshold, and a Lean formalization}
-\author{Research draft for review}
-\date{14 December 2026}
+\usepackage{fontspec}
+\IfFontExistsTF{Liberation Serif}{\setmainfont{Liberation Serif}}{}
+\IfFontExistsTF{Liberation Mono}{\setmonofont[Scale=0.9]{Liberation Mono}}{}
+\definecolor{archiveink}{HTML}{174F6E}
+\hypersetup{colorlinks=true,linkcolor=archiveink,citecolor=archiveink,urlcolor=archiveink}
+\setlength{\emergencystretch}{2em}
 \begin{document}
-\maketitle
+\begin{center}
+{\small\sffamily\color{archiveink} MATHEMATICS RESEARCH NOTES}\par
+\vspace{0.65em}
+{\LARGE\bfseries Zeros of Hecke-Type Eisenstein Series\par}
+\vspace{0.35em}{\large Shortest denominators, the odd-level threshold, and a Lean formalization\par}
+\vspace{0.65em}{\small 14 December 2026\par}
+\end{center}
+
+
 
 \begin{abstract}
 We describe the limiting zero sets of Hecke-type Eisenstein series indexed
@@ -31,7 +39,7 @@ finite locus. We summarize the proofs and identify the corresponding
 Lean theorems.
 \end{abstract}
 
-\section{Series and limiting sets}
+\section{Introduction: Series and limiting sets}
 
 Let \(N\ge1\), and let \(P_{N,A,B}\) be the set of nonzero integer pairs
 \((m,n)\) congruent to \((A,B)\) modulo \(N\). For \(z\in\HH\) and even
@@ -193,7 +201,7 @@ infinity by actual zeros. The formal results are
 \lean{Hecke.sphericalLimit}.
 \end{proof}
 
-\section{Formalization and scope}
+\section{Scope and verification}
 
 The \href{https://github.com/HikaruMatsuda/math/tree/main/hecke-zeros}
 {companion project} pins Lean and Mathlib to version \(4.24.0\).
@@ -211,9 +219,11 @@ summarizes those Lean results; it does not claim that the text itself
 was machine-checked. The global statements use all residue classes in
 the closed-sided region. They do not include a primitive-label-only
 limit theorem, a half-open boundary analysis, zero-counting
-asymptotics, or a sharp growth law for the highest zero. This
-AI-assisted research draft has not been refereed and asserts no
-priority.
+asymptotics, or a sharp growth law for the highest zero. 
+
+
+\medskip\noindent
+The English manuscript was prepared with AI assistance. The attached Lean project is documented separately. This manuscript has not been refereed and asserts no priority.
 
 \begin{thebibliography}{1}
 \bibitem{CCR}

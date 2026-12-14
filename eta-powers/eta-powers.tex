@@ -1,14 +1,28 @@
-\documentclass[11pt]{article}
-\usepackage[margin=1in]{geometry}
-\usepackage{amsmath,amssymb,amsthm,hyperref}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor,hyperref}
 \newtheorem{proposition}{Proposition}
-\title{Elementary Notes on Eta-Power Parity and the Ramanujan Congruence}
-\author{Research draft for review}
-\date{14 December 2026}
+\usepackage{fontspec}
+\IfFontExistsTF{Liberation Serif}{\setmainfont{Liberation Serif}}{}
+\IfFontExistsTF{Liberation Mono}{\setmonofont[Scale=0.9]{Liberation Mono}}{}
+\definecolor{archiveink}{HTML}{174F6E}
+\hypersetup{colorlinks=true,linkcolor=archiveink,citecolor=archiveink,urlcolor=archiveink}
+\setlength{\emergencystretch}{2em}
 \begin{document}
-\maketitle
+\begin{center}
+{\small\sffamily\color{archiveink} MATHEMATICS RESEARCH NOTES}\par
+\vspace{0.65em}
+{\LARGE\bfseries Elementary Notes on Eta-Power Parity and the Ramanujan Congruence\par}
+\vspace{0.65em}{\small 14 December 2026\par}
+\end{center}
+
+\begin{abstract}
+We treat parity in prime-square progressions for powers of Euler's product, give an obstruction at the prime 2, and include a separate exercise on Ramanujan's congruence modulo 691.
+\end{abstract}
+
 \noindent
-This note records arguments from a research exercise. It is not refereed and asserts no priority. The odd-prime counterexample at \(p=73\) has prior public proof and Lean material \cite{KZ73}; it is not a result of this note.
+The odd-prime counterexample at \(p=73\) has prior public proof and Lean material \cite{KZ73}; it is not a result of this note.
+
 
 \section{A positive proportion of primes with even progressions}
 Write \(f(q)=\prod_{n\ge1}(1-q^n)\) and
@@ -67,6 +81,9 @@ By \(\tau(N)\equiv\sigma_{11}(N)\pmod{691}\) \cite{Ramanujan}, it suffices to te
 Conversely, if \(691\nmid m\), use \(p=6911\equiv1\pmod{691}\) and \(am\equiv-1\pmod{691}\). For \(\ell=2,3,5,23\), respectively, the primes \(1381,4583,89,271\) have orders \(\ell\) modulo \(691\). These orders are unchanged on raising to the eleventh power. If \(\ell\nmid m\), take \(am\equiv-1\pmod\ell\) to get a zero geometric sum. The prime and order assertions can be checked by trial division and repeated squaring. The four primes \(\ell\) have product 690, giving necessity.
 \end{proof}
 This is an application of a classical congruence, not a solution of Lehmer's nonvanishing conjecture.
+
+\section{Scope and verification}
+Parts of the research were carried out with assistance from Astra 6.3. The companion Lean checks cover finite arithmetic and the prime-2 obstruction, not all the arguments in the note. This manuscript has not been refereed and asserts no priority.
 
 \begin{thebibliography}{9}
 \bibitem{KZ} W.\ J.\ Keith and F.\ Zanello, \emph{Parity of the coefficients of certain eta-quotients, III: Two special classes}, \href{https://arxiv.org/abs/2404.15716}{arXiv:2404.15716}.

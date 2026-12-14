@@ -1,8 +1,6 @@
 \documentclass[11pt,a4paper]{article}
-\usepackage[hmargin=26mm,top=23mm,bottom=25mm]{geometry}
+\usepackage[margin=25mm]{geometry}
 \usepackage{amsmath,amssymb,fontspec,xcolor,hyperref}
-\IfFontExistsTF{Liberation Serif}{\setmainfont{Liberation Serif}}{}
-\IfFontExistsTF{Liberation Mono}{\setmonofont[Scale=0.87]{Liberation Mono}}{}
 \definecolor{ink}{HTML}{174F6E}
 \hypersetup{colorlinks=true,linkcolor=ink,urlcolor=ink,citecolor=ink,
   pdftitle={Maeda's conjecture in level one: finite certificates and transfer between indices}}
@@ -23,18 +21,28 @@
 \setlength{\parskip}{.19em}
 \linespread{1.04}
 \raggedbottom
-\title{\textbf{Maeda's conjecture in level one}\\[3pt]
-\large Finite certificates and transfer between Hecke indices}
-\author{}
-\date{\normalsize Second research draft, English edition \quad$\cdot$\quad 14 December 2026}
+\usepackage{fontspec}
+\IfFontExistsTF{Liberation Serif}{\setmainfont{Liberation Serif}}{}
+\IfFontExistsTF{Liberation Mono}{\setmonofont[Scale=0.9]{Liberation Mono}}{}
+\definecolor{archiveink}{HTML}{174F6E}
+\hypersetup{colorlinks=true,linkcolor=archiveink,citecolor=archiveink,urlcolor=archiveink}
+\setlength{\emergencystretch}{2em}
 \begin{document}
-\maketitle
+\begin{center}
+{\small\sffamily\color{archiveink} MATHEMATICS RESEARCH NOTES}\par
+\vspace{0.65em}
+{\LARGE\bfseries Maeda's conjecture in level one\par}
+\vspace{0.35em}{\large Finite certificates and transfer between Hecke indices\par}
+\vspace{0.65em}{\small Second English edition \quad$\cdot$\quad 14 December 2026\par}
+\end{center}
+
+
 \begin{abstract}
 For each of the 25 even weights from \(14002\) through \(14050\), we give a finite-field certificate that the characteristic polynomial of \(T_2\) is irreducible over \(\Q\) with full symmetric Galois group. A comparison of two differentiated Eisenstein series then gives the same conclusion, with the same splitting field, for every index \(2\le n\le10^{15}\) at each of these weights. More generally, for every fixed \(\varepsilon>0\), \(T_n\) is nonscalar for all sufficiently large weights \(k\) and \(2\le n\le\exp((\sqrt{2}/4-\varepsilon)\sqrt{k})\).
 We also study the first two distinct \(2\)-adic slopes, show that a single Galois orbit of eigenforms is equivalent to irreducibility at each power of \(2\), and give transfer criteria for odd prime powers and mixed indices. The arguments distinguish the finite arithmetic checked by Lean from the computations and mathematical proofs outside Lean. This unrefereed draft makes no claim of priority or of a proof of the conjecture in all weights.
 \end{abstract}
 
-\section{The two questions}
+\section{Introduction: The two questions}
 Let \(k\) be a positive even integer. Write \(S_k=S_k(\mathrm{SL}_2(\Z))\), \(d=d_k=\dim S_k\), and
 \[
  F_{n,k}(X)=\det(XI-T_n\mid S_k)\in\Z[X].
@@ -380,7 +388,7 @@ Assume \(\M_k(2)\), \(d\ge2\), \(k\ne30\), \(m\) odd and \(r\ge1\). If \(e=v_2(\
 Here \(F_{2,30}=X^2-8640X-454569984\) has roots \(64a,64b\) with \(a+b=135,\ ab=-110979\). Write \(D_r(64X)=64^rD'_r(X)\), where \(D'_r\) uses \(Q'=2^{17}\). The reductions of \(a,b\) are the two elements of order 3 in \(\F_4^\times\). Their difference is a unit, and \(a^3-b^3=4\cdot32301(a-b)\). Thus \(v_2(a^r-b^r)=0\) if \(3\nmid r\), and \(2+v_2(r)\) otherwise: odd powers preserve the valuation of the difference of the two cubes and each squaring increases it by one. For odd \(m\) the two eigenvalues \(c_a,c_b\) of \(T_m\) differ by the coefficient of \(64(a-b)f_2\), since the normalized eigenforms differ by this multiple of the second basis vector. The odd coefficients of \(f_2=\Delta^2 E_6\) are divisible by 8, as \(E_6\equiv1\bmod8\) and \((1-X)^{24}\equiv(1-X^2)^{12}\bmod8\). Thus \(v_2(c_a-c_b)\ge9\). If \(e\le6\), equality of the product eigenvalues would force \(v_2(D'_r(a)-D'_r(b))\ge9-e\). Since \(D'_r(X)\equiv X^r\bmod2^{17}\), this requires \(3\cdot2^{7-e}\mid r\). All other positive exponents give transfer.
 
 
-\section{Verification boundary and open questions}
+\section{Scope and verification}
 This English edition selects the finite certificates, local calculations, and index-transfer results of the second draft. The files in the accompanying repository have different logical roles:
 \begin{itemize}
 \item \texttt{MaedaLarge.lean} takes the recorded factor degrees as inputs. It checks the row sizes, trial division, common subset sums, block exclusions, isolated prime cycles and signs, as well as the prime-product inequality in Theorem \ref{thm:large}. The matrix and factor-degree computations are separate Python checks, not Lean derivations.
@@ -390,6 +398,10 @@ This English edition selects the finite certificates, local calculations, and in
 Run \texttt{verify\_large.py} to replay Section \ref{sec:cert}. For Section \ref{sec:slopes} use \texttt{verify\_simple\_root.py} and \texttt{verify\_two\_slopes.py}. The full 25-weight replay belongs to the recorded computation; the separate release smoke test covers only weight \(14002\). The mathematical arguments applying the modular-form theory, the Frobenius criterion and Jordan's theorem lie outside the formal checks.
 
 One simple root suffices to convert a one-orbit theorem into irreducibility, but it does not prove there is only one orbit. A transitive group need not be the full symmetric group either. The finite certificates settle both questions for the specified weights. There is no argument here that enough auxiliary primes with the required factorization patterns exist at every weight, nor that every nontrivial Hecke index is nonscalar.
+
+
+\medskip\noindent
+Parts of the research were carried out with assistance from Astra 6.3. This manuscript has not been refereed and asserts no priority.
 
 \begin{thebibliography}{99}
 \raggedright

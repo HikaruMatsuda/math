@@ -8,20 +8,32 @@
 \newtheorem*{thm}{Theorem}
 \newtheorem*{lem}{Lemma}
 \setlength{\parindent}{1em}
+\usepackage{fontspec}
+\IfFontExistsTF{Liberation Serif}{\setmainfont{Liberation Serif}}{}
+\IfFontExistsTF{Liberation Mono}{\setmonofont[Scale=0.9]{Liberation Mono}}{}
+\definecolor{archiveink}{HTML}{174F6E}
+\hypersetup{colorlinks=true,linkcolor=archiveink,citecolor=archiveink,urlcolor=archiveink}
+\setlength{\emergencystretch}{2em}
 \begin{document}
-\noindent{\color{ink}\sffamily NUMBER THEORY \hfill RESEARCH NOTE}\par
-\smallskip\hrule
 \begin{center}
-{\LARGE Counting primitive representations by $x^2+216y^2$}\\[5pt]
-{\large A lattice argument for the Ballantine--Merca--Radu formula}
+{\small\sffamily\color{archiveink} MATHEMATICS RESEARCH NOTES}\par
+\vspace{0.65em}
+{\LARGE\bfseries Counting Primitive Representations by \(\boldsymbol{x^2+216y^2}\)\par}
+\vspace{0.35em}{\large A lattice argument for the Ballantine--Merca--Radu formula\par}
+\vspace{0.65em}{\small 14 December 2026\par}
 \end{center}
+
+\begin{abstract}
+A lattice argument counts primitive representations by $x^2+216y^2$. The argument converts the final divisibility condition to a sum of signs modulo three and recovers the Ballantine--Merca--Radu formula.
+\end{abstract}
+
 \noindent
 The factor $216=6\cdot6^2$ suggests first counting points on $x^2+6y^2=m$
 and then imposing $6\mid y$. The norm forces $2\mid y$; the remaining
 condition becomes a sum of signs modulo three. This gives a proof of the
 formula proposed in \cite[Conjecture 3.1]{bmr} without computing a class group.
 
-\section*{1. The formula}
+\section{The formula}
 Call a representation primitive if its coordinates are coprime. Write $N_2(m)$
 for the number of primitive integer pairs $(x,Y)$ with $x^2+216Y^2=m$,
 counting signs separately. Let $\PP$ comprise the primes $p$ such that
@@ -42,7 +54,7 @@ In the notation of \cite{bmr}, $h=k+n$ and $s=n-B(m)$, where $B(m)$
 counts \emph{indices} $i$ with $3\mid b_i$, including repeated exponents.
 For $m=1$ the two solutions are $(\pm1,0)$; henceforth take $m>1$.
 
-\section*{2. One lattice for each choice of roots}
+\section{One lattice for each choice of roots}
 Set $t=\sqrt{-6}$ and write $Q(x+yt)=x^2+6y^2$.
 \begin{lem}
 For $w>1$ satisfying the hypotheses on $m$, each root $u^2\equiv-6\bmod w$
@@ -66,7 +78,7 @@ invertible modulo $w$, giving the unique root $u=xy^{-1}$.
 \newpage
 \noindent{\color{ink}\sffamily PRIMITIVE REPRESENTATIONS \hfill THE SIGN COUNT}\par
 \smallskip\hrule
-\section*{3. Separating the prime factors}
+\section{Separating the prime factors}
 By quadratic reciprocity, $-6$ is a square modulo each allowed prime $p$.
 The two roots are simple and each lifts uniquely to every $p^e$.
 The Chinese remainder theorem and the lemma therefore give $2^h$
@@ -90,7 +102,7 @@ the $2^h$ classes. Squaring a primitive element of norm $m$ preserves the
 vanishing residue at each $p$, hence gives a bijection onto these classes:
 the residues determine the roots modulo $p$ and therefore their unique lifts.
 
-\section*{4. The remaining congruence}
+\section{The remaining congruence}
 If $Q(x+yt)=m$, then $x$ is odd and $3\nmid x$. Reduction modulo $8$
 gives $2\mid y$. Thus the desired condition is just $3\mid y$; passing to
 $Y=y/6$ preserves primitivity since $\gcd(x,6)=1$. For any element of
@@ -119,6 +131,9 @@ solutions, namely $(\pm1,\pm1)$ with independent signs.
 group of discriminant $-864$. This unrefereed note makes no priority claim.
 
 {\small
+\section{Scope and verification}
+Parts of the research were carried out with assistance from Astra 6.3. The lattice argument is not formalized in Lean in this repository. This manuscript has not been refereed and asserts no priority.
+
 \begin{thebibliography}{9}
 \bibitem{bmr} C. Ballantine, M. Merca and C.-S. Radu,
 \href{https://doi.org/10.1007/s13398-025-01754-9}{Parity of 3-regular partition numbers and Diophantine equations},

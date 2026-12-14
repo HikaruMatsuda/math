@@ -44,7 +44,7 @@ Even progressions for powers of Euler's product, the literal prime-2 obstruction
 
 ### Counting primitive representations by $x^2+216y^2$
 
-*Research note*
+*Research note · 14 December 2026*
 
 [PDF](primitive-representations/primitive-representations.pdf) · [TeX](primitive-representations/primitive-representations.tex) · [Companion files](primitive-representations/README.md)
 
@@ -57,4 +57,4 @@ A lattice argument for the Ballantine–Merca–Radu formula. The note discusses
 - **Maeda computations:** The [companion files](maeda/README.md) describe how to replay the 25 finite-field certificates and include the inputs and logs.
 - **Parity computations:** [Replay script](verification/replay_parity.py) for selected finite checks. [SHA-256 manifest](MANIFEST.sha256) for the repository files.
 
-These drafts were prepared with AI assistance and have not been refereed. They make no claim of priority. No authorship or license statement is supplied with the drafts. The [original deposit](https://github.com/HikaruMatsuda/math/tree/b178dfbfdb4ecfdb6211fc02d061799e0c97f7c4) provides a fixed snapshot for reference.
+These manuscripts have not been refereed. Where used, assistance from Astra 6.3 is acknowledged in the manuscript's Scope and verification section. They make no claim of priority. No authorship or license statement is supplied with the drafts. The [original deposit](https://github.com/HikaruMatsuda/math/tree/b178dfbfdb4ecfdb6211fc02d061799e0c97f7c4) provides a fixed snapshot for reference.

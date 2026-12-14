@@ -1,8 +1,6 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[margin=25mm]{geometry}
-\usepackage{fontspec}
-\setmainfont{Liberation Serif}
-\usepackage{amsmath,amssymb,hyperref}
+\usepackage{amsmath,amssymb,xcolor,hyperref}
 \hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
@@ -15,16 +13,26 @@
 \newcommand{\Gal}{\operatorname{Gal}}
 \newcommand{\Fr}{\operatorname{Frob}}
 \setlength{\emergencystretch}{2em}
-\title{Parity patterns for regular partitions\\and powers of Euler's product}
-\author{Research draft for independent review}
-\date{14 December 2026}
+\usepackage{fontspec}
+\IfFontExistsTF{Liberation Serif}{\setmainfont{Liberation Serif}}{}
+\IfFontExistsTF{Liberation Mono}{\setmonofont[Scale=0.9]{Liberation Mono}}{}
+\definecolor{archiveink}{HTML}{174F6E}
+\hypersetup{colorlinks=true,linkcolor=archiveink,citecolor=archiveink,urlcolor=archiveink}
+\setlength{\emergencystretch}{2em}
 \begin{document}
-\maketitle
+\begin{center}
+{\small\sffamily\color{archiveink} MATHEMATICS RESEARCH NOTES}\par
+\vspace{0.65em}
+{\LARGE\bfseries Parity Patterns for Regular Partitions and Powers of Euler's Product\par}
+\vspace{0.65em}{\small 14 December 2026\par}
+\end{center}
+
+
 \begin{abstract}
 We give arguments for Keith and Zanello's Conjectures 9 and 11 on regular partitions and for a negative answer to their Question 43 on prime progressions for odd powers greater than three. A weight-one Eisenstein identity gives an exact factorization test at odd indices for 9-regular partitions. A cusp correction at level 38 produces a positive-density theorem at even indices for 19-regular partitions. Finally a theorem of Charlton, Mauth and Medvedovsky, together with Hecke recurrences and Chebotarev, gives infinitely many odd coefficients in every progression of squarefree modulus prime to six. No claim of priority is made.
 \end{abstract}
 
-\section{Notation and scope}
+\section{Introduction: Notation and scope}
 Put \(q=e^{2\pi iz}\), \(f_d=\prod_{j\ge1}(1-q^{dj})\), and
 \(\eta(dz)=q^{d/24}f_d\). Define
 \[
@@ -33,7 +41,7 @@ Put \(q=e^{2\pi iz}\), \(f_d=\prod_{j\ge1}(1-q^{dj})\), and
 \]
 Thus \(b_r(n)\) counts partitions into parts not divisible by \(r\), with the empty partition counted once. Congruences of series below are coefficientwise modulo 2 unless indicated otherwise. A coefficient at a nonintegral index is zero. Densities of primes are natural densities relative to all primes.
 
-The numbering used here is that of \cite{KZ,KZ3}. The cases \(p=17,19,37\) for \(b_9\) and \(p=5\) for \(b_{19}\) occur in \cite[Theorems 8 and 10]{KZ}; further cases are in \cite[Theorems 1.2 and 1.4]{BSS}. The three arguments below concern the stated general questions, not the priority of individual cases. In particular, the separate \(p=73\) problem on prime-square progressions is not claimed here; see the public work \cite{prior}. This note is not externally refereed or formally verified.
+The numbering used here is that of \cite{KZ,KZ3}. The cases \(p=17,19,37\) for \(b_9\) and \(p=5\) for \(b_{19}\) occur in \cite[Theorems 8 and 10]{KZ}; further cases are in \cite[Theorems 1.2 and 1.4]{BSS}. The three arguments below concern the stated general questions, not the priority of individual cases. In particular, the separate \(p=73\) problem on prime-square progressions is not claimed here; see the public work \cite{prior}. 
 
 For clarity, the eta-quotient tests used below are those in \cite[Theorems 20 and 23]{KZ}: for \(U=\prod_{d\mid L}\eta(dz)^{r_d}\) of integral weight \(k=\frac12\sum r_d\), check that \(\sum dr_d\) and \(\sum(L/d)r_d\) vanish modulo 24. The character is given by the Kronecker symbol with numerator \((-1)^k\prod d^{r_d}\), and the order at a reduced cusp of denominator \(c\mid L\) is
 \[
@@ -179,6 +187,9 @@ As 24 is a unit modulo \(M\), the assertion follows by taking \(s=24B+t\) for an
 At modulus 2 the coefficients at 0 and 1 are odd. At modulus 3 the same two indices suffice for the first two classes. If \(t\equiv1\pmod4\), the coefficient at 2 is odd as well, since \(f_1^t\equiv f_1\bmod q^4\) in \(\F_2[[q]]\). Otherwise write \(t=3+2^hu\), with \(h\ge2\) and \(u\) odd. By Jacobi's identity the support of \(f_1^3\) modulo 2 consists of triangular numbers, none congruent to 2 modulo 3. Choose \(n\) from \(2^h,2^h+1\) congruent to 2 modulo 3. In \(f_1^3 f_{2^h}^u\) the coefficient there is 1 modulo 2, from the term at \(2^h\) in the second factor.
 
 To obtain infinitely many from any one witness at \(M=2,3\), put \(v=24n+t\). Lemma~\ref{finite} supplies infinitely many primes \(r\equiv-1\pmod{24M}\) with \(T_r H_t=0\) modulo 2. Evaluating at \(rv\) gives \(a_{r^2v}(H_t)=a_v(H_t)=1\), and \((r^2v-t)/24\equiv n\pmod M\).\done
+
+\section{Scope and verification}
+Parts of the research were carried out with assistance from Astra 6.3. The companion Lean files check selected subsidiary statements, not the full argument. This manuscript has not been refereed and asserts no priority.
 
 \begin{thebibliography}{99}
 \bibitem{KZ} W.~J. Keith and F. Zanello, \emph{Parity of the coefficients of certain eta-quotients}, J. Number Theory 235 (2022), 275--304. \href{https://arxiv.org/abs/2010.09881}{arXiv:2010.09881}.
