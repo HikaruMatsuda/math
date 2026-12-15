@@ -1,0 +1,76 @@
+Lean toolchain
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Mathlib revision
+f897ebcf72cd16f89ab4577d0c826cd14afaafc7
+Source SHA-256
+f15a2220b38714804ad7ea6eada1af6954941396b74eaa1b1ece33bd3b515798  Hecke.lean
+d8258b750df1d617447c8368ca321453363458959e660e9f0ae092b08cfee2eb  Audit.lean
+
+$ LEAN_NUM_THREADS=2 lake build Hecke
+ℹ [2602/2603] Built Hecke (97s)
+info: Hecke.lean:2949:0: 'Hecke.counterexample_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Hecke.lean:2950:0: 'Hecke.levelSeven' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Hecke.lean:2951:0: 'Hecke.oddArc' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Hecke.lean:2952:0: 'Hecke.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Hecke.lean:2953:0: 'Hecke.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Hecke.lean:2954:0: 'Hecke.zeroLabelTie' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Hecke.lean:2955:0: 'Hecke.twoShortest' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Hecke.lean:2956:0: 'Hecke.G_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Hecke.lean:2957:0: 'Hecke.classCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Hecke.lean:2958:0: 'Hecke.closedCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Hecke.lean:2959:0: 'Hecke.limit_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Hecke.lean:2960:0: 'Hecke.finiteLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Hecke.lean:2961:0: 'Hecke.levelOneLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Hecke.lean:2962:0: 'Hecke.boundedHeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Hecke.lean:2963:0: 'Hecke.escapeAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Hecke.lean:2964:0: 'Hecke.noEuclideanLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Hecke.lean:2965:0: 'Hecke.sphericalLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (2603 jobs).
+
+$ lake env lean Audit.lean
+Hecke.levelSeven :
+  have p := (2 + 6 * Complex.I) / 5;
+  1 < ‖p‖ ∧
+    (∀ (j : ℕ), 1 ≤ j → p.re ≠ 1 / (2 * ↑j) ∧ p.re ≠ -(1 / (2 * ↑j))) ∧
+      ∃ C,
+        0 < C ∧
+          ∃ K,
+            4 ≤ K ∧
+              ∀ (k : ℕ),
+                K ≤ k →
+                  Even k →
+                    ∃ z ∈ Hecke.interiorF,
+                      ‖z - p‖ ≤ C / ↑k ∧ HasSum (fun v => 1 / (↑(↑v 0) * z + ↑(↑v 1)) ^ k) 0 ∧ Hecke.G 7 3 2 k z = 0
+Hecke.counterexample_iff (N : ℕ) (ho : Odd N) :
+  (∃ p ∈ Hecke.closedF,
+      ¬Hecke.proposed N p ∧
+        ∀ (ε : ℝ),
+          0 < ε → ∀ᶠ (k : ℕ) in Filter.atTop, Even k → ∃ z ∈ Hecke.closedF, dist z p < ε ∧ Hecke.anyZero (↑N) k z) ↔
+    7 ≤ N
+Hecke.limit_iff (N : ℤ) (hn : 0 < N) (p : ℂ) (hp : p ∈ Hecke.closedF) :
+  Hecke.anyTie N p ↔
+    ∀ (ε : ℝ), 0 < ε → ∀ᶠ (k : ℕ) in Filter.atTop, Even k → ∃ z ∈ Hecke.closedF, dist z p < ε ∧ Hecke.anyZero N k z
+Hecke.noEuclideanLimit (N : ℤ) (hn : 2 ≤ N) (S : Set ℂ) :
+  ¬Filter.Tendsto (fun k => EMetric.hausdorffEdist (Hecke.zeros N (2 * k)) S) Filter.atTop (nhds 0)
+Hecke.sphericalLimit (N : ℤ) (hn : 2 ≤ N) (ε : ℝ) (he : 0 < ε) :
+  ∀ᶠ (k : ℕ) in Filter.atTop,
+    Even k →
+      (∀ p ∈ Hecke.locus N, ∃ z ∈ Hecke.zeros N k, Hecke.chord z p < ε) ∧
+        (∀ z ∈ Hecke.zeros N k, ∃ p ∈ Hecke.locus N, Hecke.chord z p < ε) ∧ ∃ z ∈ Hecke.zeros N k, Hecke.chordInf z < ε
+'Hecke.counterexample_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hecke.levelSeven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hecke.oddArc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hecke.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hecke.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hecke.zeroLabelTie' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hecke.twoShortest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hecke.G_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hecke.classCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hecke.closedCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hecke.limit_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hecke.finiteLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hecke.levelOneLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hecke.boundedHeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hecke.escapeAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hecke.noEuclideanLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hecke.sphericalLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
